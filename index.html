@@ -103,10 +103,35 @@
   .announce-bar .announce-sep{opacity:0.55;}
   @media (max-width:560px){ .announce-bar{font-size:11px; gap:7px; padding:7px 10px;} }
 
+
+  /* ---------- perfil (página inteira) ---------- */
+  .profile-page{max-width:760px; padding-top:34px; padding-bottom:110px;}
+  .pf-head{display:flex; align-items:center; gap:26px; margin-bottom:26px; flex-wrap:wrap;}
+  .pf-avatar{position:relative; width:150px; height:150px; border-radius:50%; overflow:hidden; background:var(--rose-pale); flex:none; display:flex; align-items:center; justify-content:center; cursor:pointer; box-shadow:0 8px 24px rgba(60,40,30,.14); outline:none;}
+  .pf-avatar img{width:100%; height:100%; object-fit:cover; display:block;}
+  .pf-avatar svg.pf-ph{width:60px; height:60px; color:var(--ink-soft);}
+  .pf-avatar::after{content:'+'; position:absolute; inset:0; display:flex; align-items:center; justify-content:center; background:rgba(35,26,23,.45); color:#fff; font-size:54px; font-weight:300; line-height:1; opacity:0; transition:opacity .2s ease;}
+  .pf-avatar:hover::after, .pf-avatar:focus-visible::after, .pf-avatar.touched::after{opacity:1;}
+  .pf-head-text{flex:1; min-width:220px;}
+  .pf-title{font-family:var(--font-display); margin:0 0 4px; font-size:28px;}
+  .pf-email{color:var(--ink-soft); font-size:13.5px; margin:0 0 14px;}
+  .pf-photo-actions{display:flex; gap:8px; flex-wrap:wrap;}
+  .pf-photo-actions .btn{font-size:12.5px; padding:7px 14px;}
+  .pf-card{background:var(--card); border:1px solid var(--line); border-radius:20px; padding:24px; box-shadow:0 6px 22px rgba(60,40,30,.06);}
+  .pf-sub{font-family:var(--font-display); margin:0 0 16px; font-size:18px;}
+  .cep-geo{display:block;margin-top:6px;background:none;border:0;padding:2px 0;font:inherit;font-size:12.5px;font-weight:600;color:var(--ad-lav-d,var(--rose-dark));cursor:pointer;text-align:left;}
+  .cep-geo[disabled]{opacity:.6;cursor:wait;}
+  .pf-links{display:flex; gap:10px; flex-wrap:wrap; margin-top:18px;}
+  .pf-savebar{position:fixed; left:0; right:0; bottom:0; z-index:60; display:flex; align-items:center; justify-content:space-between; gap:12px; flex-wrap:wrap; padding:12px clamp(16px,5vw,32px) calc(12px + env(safe-area-inset-bottom,0px)); background:var(--card); border-top:1px solid var(--line); box-shadow:0 -6px 20px rgba(60,40,30,.10); font-size:13.5px;}
+  .pf-savebar.hide{display:none;}
+  .pf-savebtns{display:flex; gap:8px;}
+  @media (max-width:560px){ .pf-head{flex-direction:column; text-align:center;} .pf-photo-actions{justify-content:center;} .pf-savebar{bottom:56px;} .profile-page .form-grid{grid-template-columns:1fr;} }
+
   /* ---------- header ---------- */
   header.site{
-    background:var(--hdr-bg,#FBF6EE);
-    border-bottom:1px solid var(--hdr-line,#F1E8DB);
+    background:var(--hdr-bg,#F3E2CB);
+    border-bottom:1px solid var(--hdr-line,#DEC6A3);
+    box-shadow:0 2px 10px rgba(90,60,40,.07);
     position:sticky; top:0; z-index:40;
   }
   @media (prefers-color-scheme: dark){
@@ -949,17 +974,17 @@
     --bg:#FBF6F1; --ink:#43322C; --ink-soft:#8F7A71; --rose:#B4614A; --rose-dark:#9A4E3A; --rose-pale:#F6DFD3; --line:#EFE6E0; --badge:#B4614A;
     --gold:#D9B99A; --lavender:#EBD9CF; --lavender-dark:#9A6F5E;
     --ft-bg:#B4614A; --ft-ink:#FFFFFF; --ft-soft:#F8E6DE; --ft-line:rgba(255,255,255,.32); --ft-btn:#8F4331; --ft-pale:#C57A64;
-    --ann-bg:#F6E3DA; --ann-ink:#7A3524; --hdr-bg:#FBF4EE; --hdr-line:#F0E2D8;}
+    --ann-bg:#F6E3DA; --ann-ink:#7A3524; --hdr-bg:#F6E2D3; --hdr-line:#E3C5AE;}
   :root[data-theme="light"][data-light="salvia"]{
     --bg:#F6F8F4; --ink:#2F3A33; --ink-soft:#7C8B80; --rose:#5F7F67; --rose-dark:#4B6853; --rose-pale:#E1EBE0; --line:#E6ECE5; --badge:#5F7F67;
     --gold:#B7CBB9; --lavender:#DCE6DC; --lavender-dark:#6F8574;
     --ft-bg:#5F7F67; --ft-ink:#FFFFFF; --ft-soft:#EAF2EB; --ft-line:rgba(255,255,255,.32); --ft-btn:#46634D; --ft-pale:#789580;
-    --ann-bg:#E4EEE3; --ann-ink:#35523A; --hdr-bg:#F8F8F1; --hdr-line:#E8EBDD;}
+    --ann-bg:#E4EEE3; --ann-ink:#35523A; --hdr-bg:#ECEDD9; --hdr-line:#D3D9B5;}
   :root[data-theme="light"][data-light="lavanda"]{
     --bg:#F8F6FB; --ink:#352E45; --ink-soft:#857D97; --rose:#7B6A9B; --rose-dark:#625182; --rose-pale:#E7E0F2; --line:#ECE8F2; --badge:#7B6A9B;
     --gold:#B8CBE0; --lavender:#DDD6EA; --lavender-dark:#7A6E98;
     --ft-bg:#7B6A9B; --ft-ink:#FFFFFF; --ft-soft:#EDE7F7; --ft-line:rgba(255,255,255,.32); --ft-btn:#5C4C7C; --ft-pale:#9080B0;
-    --ann-bg:#ECE5F6; --ann-ink:#4A3A70; --hdr-bg:#FAF7FC; --hdr-line:#EBE5F3;}
+    --ann-bg:#ECE5F6; --ann-ink:#4A3A70; --hdr-bg:#EDE2F9; --hdr-line:#D3C3EA;}
 
   /* ---------- seletor de tema (cartões) ---------- */
   .side-palette{max-height:0; opacity:0; overflow:hidden; padding:0 10px; visibility:hidden;
@@ -1147,6 +1172,12 @@
   .color-bar{position:fixed;left:50%;bottom:16px;transform:translateX(-50%);z-index:140;display:none;align-items:center;gap:8px;flex-wrap:wrap;justify-content:center;max-width:calc(100vw - 24px);background:var(--panel);color:var(--ink);border:1px solid var(--line);border-radius:16px;padding:8px 12px;box-shadow:var(--shadow);font-size:12.5px;}
   body.admin-on .color-bar.show{display:flex;}
   .color-bar .cb-label{font-weight:700;margin-right:2px;}
+  .color-bar .cb-fmt{display:flex;align-items:center;gap:6px;flex-wrap:wrap;justify-content:center;width:100%;padding-bottom:6px;border-bottom:1px solid var(--line);}
+  .color-bar .cb-btn{border:1px solid var(--line);background:none;color:var(--ink);border-radius:8px;padding:4px 9px;font:inherit;cursor:pointer;min-width:32px;}
+  .color-bar .cb-btn.on{background:var(--rose-pale);border-color:var(--rose);}
+  .color-bar select{font:inherit;border:1px solid var(--line);border-radius:8px;padding:4px 6px;background:var(--card);color:var(--ink);max-width:130px;}
+  .color-bar .cb-size{min-width:28px;text-align:center;font-size:12.5px;}
+  body.admin-on .admin-editable.tx-moving{outline:2px dashed var(--rose-dark)!important;cursor:move;touch-action:none;user-select:none;-webkit-user-select:none;}
   .color-bar .cb-sw{width:26px;height:26px;border-radius:50%;border:2px solid var(--line);cursor:pointer;padding:0;}
   .color-bar .cb-sw:hover{transform:scale(1.12);}
   .color-bar input[type=color]{width:30px;height:30px;padding:0;border:0;background:none;cursor:pointer;}
@@ -1206,6 +1237,21 @@
   .ad-alert.on .n{background:var(--ad-amber);color:var(--ad-amber-d);}
   .ad-alert .t{flex:1;font-size:14px;}.ad-alert .t small{display:block;color:var(--ink-soft);font-size:12px;}
   .ad-alert:hover .t{color:var(--ad-lav-d);}
+  /* --- alertas/pendências: tudo contido no card --- */
+  .ad-card{overflow:hidden;}
+  .ad-card *{box-sizing:border-box;}
+  .ad-alert{box-sizing:border-box;max-width:100%;min-width:0;gap:12px;margin-top:8px;padding:12px 14px;border:1px solid var(--line);border-radius:14px;background:var(--card);transition:background .15s,border-color .15s,transform .15s;overflow:hidden;}
+  .ad-alert:first-of-type{border-top:1px solid var(--line);margin-top:0;}
+  .ad-alert:hover{background:var(--ad-lav);border-color:transparent;transform:translateY(-1px);}
+  .ad-alert.on{border-left:4px solid var(--ad-amber-d);}
+  .ad-alert .n{flex:none;}
+  .ad-alert .t{min-width:0;overflow-wrap:anywhere;line-height:1.3;font-weight:600;}
+  .ad-alert .t small{font-weight:400;margin-top:2px;}
+  .ad-alert .ad-link{flex:none;white-space:nowrap;font-size:12.5px;}
+  @media (max-width:560px){ .ad-alert .ad-link{font-size:0;} .ad-alert .ad-link::after{content:'›';font-size:22px;line-height:1;} }
+  .ad-row{min-width:0;}
+  .ad-row > div:last-child{flex:none;max-width:45%;}
+  .ad-row .ad-pill{max-width:100%;overflow:hidden;text-overflow:ellipsis;}
   .ad-empty{padding:18px 8px;text-align:center;color:var(--ink-soft);font-size:13.5px;line-height:1.5;}
   .ad-quick{display:flex;gap:10px;flex-wrap:wrap;}
   .ad-quick button{border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:14px;padding:10px 14px;font:inherit;font-size:13.5px;font-weight:600;cursor:pointer;transition:background .15s;}
@@ -1405,6 +1451,58 @@ html.tour-on,html.tour-on *{scroll-behavior:auto!important}
 
 <main>
   <!-- HOME -->
+  <div id="view-profile" class="hide">
+    <section class="wrap profile-page">
+      <div class="pf-head">
+        <div class="pf-avatar" id="accPhotoPreviewWrap" role="button" tabindex="0" aria-label="Alterar foto de perfil"></div>
+        <input type="file" id="accPhotoFile" accept="image/*" hidden>
+        <div class="pf-head-text">
+          <h2 class="pf-title">Olá, <span id="accGreetName"></span></h2>
+          <p class="pf-email" id="accGreetEmail"></p>
+          <div class="pf-photo-actions">
+            <button type="button" class="btn btn-outline" id="accPhotoEdit">Ajustar enquadramento</button>
+            <button type="button" class="btn btn-outline" id="accPhotoChange">Trocar foto</button>
+            <button type="button" class="btn btn-ghost" id="accPhotoRemove">Remover foto</button>
+          </div>
+        </div>
+      </div>
+      <div id="accountLoggedIn" class="pf-card hide">
+        <h3 class="pf-sub">Dados e endereço</h3>
+      <div class="form-field"><label>Telefone</label><input id="accPhone" placeholder="(21) 90000-0000"></div>
+      <div class="form-grid">
+        <div class="form-field"><label>CEP</label><input id="accCep" placeholder="00000-000" maxlength="9" inputmode="numeric"><button type="button" class="cep-geo" data-cep-target="accCep">📍 Usar minha localização</button></div>
+        <div class="form-field"><label>Complemento</label><input id="accComplement" placeholder="Apto, bloco... (opcional)"></div>
+      </div>
+      <p id="accCepStatus" style="font-size:11.5px; color:var(--ink-soft); margin:2px 0 10px; min-height:14px;"></p>
+      <div class="form-grid">
+        <div class="form-field"><label>Rua</label><input id="accStreet" placeholder="Nome da rua"></div>
+        <div class="form-field"><label>Número</label><input id="accNumber" placeholder="123"></div>
+        <div class="form-field"><label>Bairro</label><input id="accNeighborhood" placeholder="Bairro"></div>
+        <div class="form-field"><label>Cidade</label><input id="accCity" placeholder="Cidade"></div>
+        <div class="form-field"><label>Estado</label><input id="accState" placeholder="UF" maxlength="2" style="text-transform:uppercase;"></div>
+      </div>
+      </div>
+      <div class="pf-card hide" id="pfNotifCard" style="margin-top:16px;">
+        <label style="display:flex;align-items:center;justify-content:space-between;gap:14px;cursor:pointer;">
+          <span><b style="display:block;font-size:15px;">Notificações sobre meus pedidos</b><small style="color:var(--ink-soft);font-size:12.5px;">Avisos quando o status de um pedido mudar (com o site aberto no aparelho).</small></span>
+          <input type="checkbox" id="pfNotifToggle" style="width:22px;height:22px;accent-color:var(--rose-dark);flex:none;">
+        </label>
+        <div id="pfNotifMsg" style="font-size:12.5px;color:var(--badge);margin-top:8px;display:none;"></div>
+      </div>
+      <div class="pf-links hide" id="pfLinks">
+        <button class="btn btn-outline" id="pfOrders">Meus pedidos</button>
+        <button class="btn btn-outline" id="accLogout">Sair da conta</button>
+      </div>
+      <div class="pf-savebar hide" id="pfSaveBar" role="region" aria-label="Alterações pendentes">
+        <span>Você tem alterações não salvas.</span>
+        <span class="pf-savebtns">
+          <button class="btn btn-ghost" id="accDiscardProfile" type="button">Descartar</button>
+          <button class="btn btn-primary" id="accSaveProfile" type="button">Salvar alterações</button>
+        </span>
+      </div>
+    </section>
+  </div>
+
   <div id="view-home">
     <section class="hero-banner wrap">
       <div class="hero-banner-media" id="heroBannerMedia">
@@ -1506,7 +1604,7 @@ html.tour-on,html.tour-on *{scroll-behavior:auto!important}
           <p class="ct-sub">Escolha o canal que for mais fácil para você.</p>
           <div class="ct-list">
             <a class="ct-item" href="https://wa.me/5521967339946" target="_blank" rel="noopener"><span class="ct-ico wa"><svg viewBox="0 0 24 24" class="fill"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413Z"/></svg></span><div><b>WhatsApp</b><span>(21) 96733-9946</span></div></a>
-            <a class="ct-item" href="mailto:contato@lesatelie.com"><span class="ct-ico mail"><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2.5"/><path d="M3.5 7.5l8.5 6 8.5-6"/></svg></span><div><b>E-mail</b><span>contato@lesatelie.com</span></div></a>
+            <a class="ct-item" href="mailto:lesa.atelie@gmail.com"><span class="ct-ico mail"><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2.5"/><path d="M3.5 7.5l8.5 6 8.5-6"/></svg></span><div><b>E-mail</b><span>lesa.atelie@gmail.com</span></div></a>
             <a class="ct-item hide" id="ctInsta" href="#" target="_blank" rel="noopener"><span class="ct-ico ig"><svg viewBox="0 0 24 24"><rect x="3.5" y="3.5" width="17" height="17" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17" cy="7" r="1" class="dot"/></svg></span><div><b>Instagram</b><span id="ctInstaTxt">Siga o ateliê</span></div></a>
             <div class="ct-item"><span class="ct-ico clock"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5.2l3.3 2"/></svg></span><div><b>Horário de atendimento</b><span>Segunda a sexta, 8h às 18h</span></div></div>
           </div>
@@ -1745,7 +1843,7 @@ html.tour-on,html.tour-on *{scroll-behavior:auto!important}
   <div class="ft-inner">
     <div class="ft-col ft-brand">
       <svg viewBox="0 0 48 44" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round"><path d="M24 40C10 30 4 22 4 14.500A9.500 9.500 0 0 1 24 10a9.500 9.500 0 0 1 20 4.500C44 22 38 30 24 40z"/><path d="M24 10c-5 5-5 15 0 22M24 10c5 5 5 15 0 22"/></svg>
-      <div class="ft-name">Le Sateliê</div>
+      <div class="ft-name">Lesateliê</div>
       <div class="ft-sub">CROCHÊ &amp; AMIGURUMI</div>
       <p>Mais que produtos, são histórias<br>em forma de crochê.</p>
     </div>
@@ -1760,7 +1858,7 @@ html.tour-on,html.tour-on *{scroll-behavior:auto!important}
       <ul class="ft-list">
         <li><div class="ft-contact">
           <a href="https://wa.me/5521967339946" target="_blank" rel="noopener"><svg class="ft-ico" viewBox="0 0 24 24"><path d="M4 14v-2a8 8 0 0 1 16 0v2"/><rect x="3" y="14" width="4" height="6" rx="2"/><rect x="17" y="14" width="4" height="6" rx="2"/><path d="M19 20a4 3 0 0 1-4 2h-2"/></svg><span><b class="ft-k">Fale conosco</b><span class="ft-v">(21) 96733-9946</span></span></a>
-          <a href="mailto:contato@lesatelie.com"><svg class="ft-ico" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/></svg><span><b class="ft-k">E-mail</b><span class="ft-v">contato@lesatelie.com</span></span></a>
+          <a href="mailto:lesa.atelie@gmail.com"><svg class="ft-ico" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/></svg><span><b class="ft-k">E-mail</b><span class="ft-v">lesa.atelie@gmail.com</span></span></a>
         </div></li>
         <li><div class="ft-row"><svg class="ft-ico" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg><span><b class="ft-k">Horário de atendimento</b><span class="ft-v ft-line"><span>Segunda a sexta</span><i class="ft-dash"></i><span>8h às 18h</span></span></span></div></li>
       </ul>
@@ -1784,7 +1882,7 @@ html.tour-on,html.tour-on *{scroll-behavior:auto!important}
     </div>
   </div>
   <div class="ft-bottom"><div class="ft-bottom-in">
-    <span>© <span id="ftYear">2026</span> Le Sateliê. Todos os direitos reservados.</span>
+    <span>© <span id="ftYear">2026</span> Lesateliê. Todos os direitos reservados.</span>
     <div class="ft-pay"><span class="pix">pix</span><span class="visa soon">VISA</span><span class="mc soon"><i></i><i></i></span><span class="elo soon">elo</span><span class="amex soon">AMEX</span><span class="boleto soon">Boleto</span></div>
     <span>Feito com <span style="color:var(--ft-ink)">♥</span> no Brasil</span>
   </div></div>
@@ -1805,7 +1903,28 @@ html.tour-on,html.tour-on *{scroll-behavior:auto!important}
 })();
 </script>
 
-<div class="color-bar" id="colorBar" role="toolbar" aria-label="Cor do texto">
+<div class="color-bar" id="colorBar" role="toolbar" aria-label="Formatação do texto">
+  <div class="cb-fmt" id="cbFmt">
+    <select id="cbFont" aria-label="Tipo de fonte" title="Tipo de fonte">
+      <option value="">Fonte padrão</option>
+      <option value="Georgia, serif">Georgia</option>
+      <option value="'Palatino Linotype', Palatino, serif">Palatino</option>
+      <option value="'Trebuchet MS', sans-serif">Trebuchet</option>
+      <option value="Verdana, sans-serif">Verdana</option>
+      <option value="'Courier New', monospace">Courier</option>
+      <option value="'Brush Script MT', cursive">Manuscrita</option>
+    </select>
+    <button type="button" class="cb-btn" id="cbSmaller" title="Diminuir letra" aria-label="Diminuir letra">A−</button>
+    <span id="cbSize" class="cb-size">–</span>
+    <button type="button" class="cb-btn" id="cbBigger" title="Aumentar letra" aria-label="Aumentar letra">A+</button>
+    <button type="button" class="cb-btn" id="cbBold" title="Negrito" aria-label="Negrito"><b>B</b></button>
+    <button type="button" class="cb-btn" id="cbItalic" title="Itálico" aria-label="Itálico"><i>I</i></button>
+    <button type="button" class="cb-btn" data-align="left" title="Alinhar à esquerda" aria-label="Alinhar à esquerda">⯇</button>
+    <button type="button" class="cb-btn" data-align="center" title="Centralizar" aria-label="Centralizar">≡</button>
+    <button type="button" class="cb-btn" data-align="right" title="Alinhar à direita" aria-label="Alinhar à direita">⯈</button>
+    <button type="button" class="cb-btn" id="cbMove" title="Mover caixa de texto" aria-label="Mover caixa de texto">✥ Mover</button>
+    <button type="button" class="cb-btn" id="cbResetBox" title="Voltar ao padrão (posição e formato)" aria-label="Restaurar caixa">↺</button>
+  </div>
   <span class="cb-label">Cor do texto</span>
   <button type="button" class="cb-sw" data-color="#E6DCF5" style="background:#E6DCF5" title="Lavanda clara" aria-label="Lavanda clara"></button>
   <button type="button" class="cb-sw" data-color="#FFFFFF" style="background:#FFFFFF" title="Branco" aria-label="Branco"></button>
@@ -1999,7 +2118,9 @@ html.tour-on,html.tour-on *{scroll-behavior:auto!important}
         <button class="btn btn-outline" id="accTabLogin" style="flex:1;">Entrar</button>
         <button class="btn btn-outline" id="accTabRegister" style="flex:1;">Criar conta</button>
       </div>
-      <div class="form-field" id="accNameField" style="display:none;"><label>Nome</label><input id="accName" placeholder="Seu nome"></div>
+      <div class="form-field" id="accNameField" style="display:none;"><label>Nome *</label><input id="accName" placeholder="Seu nome"></div>
+      <div class="form-field" id="accPhoneField" style="display:none;"><label>Telefone (WhatsApp) *</label><input id="accRegPhone" type="tel" inputmode="tel" placeholder="(21) 99999-9999" autocomplete="tel"></div>
+      <div class="form-field" id="accCepField" style="display:none;"><label>CEP *</label><input id="accRegCep" inputmode="numeric" placeholder="00000-000" maxlength="9" autocomplete="postal-code"><button type="button" class="cep-geo" data-cep-target="accRegCep">📍 Usar minha localização</button></div>
       <div class="form-field"><label>E-mail</label><input id="accEmail" type="email"></div>
       <div class="form-field"><label>Senha</label>
         <div class="pass-wrap">
@@ -2015,33 +2136,14 @@ html.tour-on,html.tour-on *{scroll-behavior:auto!important}
       <div style="text-align:center; margin:14px 0; color:var(--ink-soft); font-size:12px;">ou</div>
       <button class="btn btn-outline btn-full" id="accGoogleBtn">Continuar com Google</button>
     </div>
-    <div id="accountLoggedIn" class="hide">
-      <h3 style="font-family:var(--font-display); margin:0 0 6px;">Olá, <span id="accGreetName"></span></h3>
-      <p style="color:var(--ink-soft); font-size:12.5px; margin:0 0 16px;" id="accGreetEmail"></p>
-      <div style="display:flex; align-items:center; gap:14px; margin-bottom:16px;">
-        <div id="accPhotoPreviewWrap" style="width:64px; height:64px; border-radius:50%; overflow:hidden; background:var(--rose-pale); flex:none; display:flex; align-items:center; justify-content:center;">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" style="width:28px;height:28px;color:var(--ink-soft);"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
-        </div>
-        <div style="flex:1; min-width:0;">
-          <input type="file" id="accPhotoFile" accept="image/*" style="font-size:11.5px;">
-          <button type="button" class="btn btn-ghost" id="accPhotoRemove" style="padding:2px 0; font-size:11.5px; margin-top:4px;">Remover foto</button>
-        </div>
-      </div>
-      <div class="form-field"><label>Telefone</label><input id="accPhone" placeholder="(21) 90000-0000"></div>
-      <div class="form-grid">
-        <div class="form-field"><label>CEP</label><input id="accCep" placeholder="00000-000" maxlength="9" inputmode="numeric"></div>
-        <div class="form-field"><label>Complemento</label><input id="accComplement" placeholder="Apto, bloco... (opcional)"></div>
-      </div>
-      <p id="accCepStatus" style="font-size:11.5px; color:var(--ink-soft); margin:2px 0 10px; min-height:14px;"></p>
-      <div class="form-grid">
-        <div class="form-field"><label>Rua</label><input id="accStreet" placeholder="Nome da rua"></div>
-        <div class="form-field"><label>Número</label><input id="accNumber" placeholder="123"></div>
-        <div class="form-field"><label>Bairro</label><input id="accNeighborhood" placeholder="Bairro"></div>
-        <div class="form-field"><label>Cidade</label><input id="accCity" placeholder="Cidade"></div>
-        <div class="form-field"><label>Estado</label><input id="accState" placeholder="UF" maxlength="2" style="text-transform:uppercase;"></div>
-      </div>
-      <button class="btn btn-primary btn-full" id="accSaveProfile" style="margin-bottom:8px; margin-top:4px;">Salvar dados</button>
-      <button class="btn btn-outline btn-full" id="accLogout">Sair da conta</button>
+    <div id="accComplete" class="hide">
+      <h3 style="font-family:var(--font-display); margin:0 0 6px;">Complete seu cadastro</h3>
+      <p style="margin:0 0 14px; color:var(--ink-soft); font-size:13px;">Precisamos destes dados para entregar seus pedidos.</p>
+      <div class="form-field"><label>Nome *</label><input id="accCName" placeholder="Seu nome"></div>
+      <div class="form-field"><label>Telefone (WhatsApp) *</label><input id="accCPhone" type="tel" inputmode="tel" placeholder="(21) 99999-9999"></div>
+      <div class="form-field"><label>CEP *</label><input id="accCCep" inputmode="numeric" placeholder="00000-000" maxlength="9"><button type="button" class="cep-geo" data-cep-target="accCCep">📍 Usar minha localização</button></div>
+      <div id="accCError" style="color:var(--badge); font-size:12.5px; margin-bottom:10px; display:none;"></div>
+      <button class="btn btn-primary btn-full" id="accCSubmit">Concluir cadastro</button>
     </div>
   </div>
 </div>
@@ -2573,7 +2675,7 @@ html.tour-on,html.tour-on *{scroll-behavior:auto!important}
   function getWaitingRefs(excludeId){
     return db.collection('orders').where('productionStatus','==','em_espera').get().then(function(snap){
       var refs = [];
-      snap.forEach(function(d){ if(d.id !== excludeId) refs.push(d.ref); });
+      snap.forEach(function(d){ if(d.id !== excludeId && !(d.data() && d.data().deleted)) refs.push(d.ref); });
       return refs;
     });
   }
@@ -2691,6 +2793,32 @@ html.tour-on,html.tour-on *{scroll-behavior:auto!important}
     });
   }
 
+  // Exclusão lógica (soft delete) — só administração. Mantém o documento, marca deleted:true
+  // e ajusta a capacidade/fila como o cancelamento faz; o pedido some de todas as telas e cálculos.
+  function deleteOrder(orderId){
+    var orderRef = db.collection('orders').doc(orderId);
+    return getWaitingRefs(orderId).then(function(waitRefs){
+      return db.runTransaction(function(tx){
+        return Promise.all([tx.get(orderRef), tx.get(metaRef()), readDocs(tx, waitRefs)]).then(function(res){
+          var oSnap=res[0], mSnap=res[1], wSnaps=res[2];
+          if(!oSnap.exists) throw new Error('Pedido não encontrado.');
+          var o = oSnap.data();
+          if(o.deleted) return;
+          var patch = {deleted:true, deletedAtMs:Date.now(), deletedBy:(currentUser && currentUser.email) || ''};
+          if(o.productionStatus === 'em_producao'){
+            applyRelease(tx, mSnap, wSnaps);
+          } else if(o.productionStatus === 'em_espera'){
+            var waiting = sortedWaiting(wSnaps);
+            waiting.forEach(function(w, idx){ tx.update(w.ref, {queuePosition: idx+1}); });
+            tx.set(metaRef(), {waitingCount: waiting.length}, {merge:true});
+            patch.queuePosition = firebase.firestore.FieldValue.delete();
+          }
+          tx.update(orderRef, patch);
+        });
+      });
+    });
+  }
+
   // Texto curto com o motivo real do erro (ajuda a descobrir se é regra do Firebase, internet, etc.)
   function errDetail(e){
     if(e && e.code === 'permission-denied') return ' O Firebase bloqueou (permission-denied): ajuste as regras do Firestore.';
@@ -2770,6 +2898,7 @@ html.tour-on,html.tour-on *{scroll-behavior:auto!important}
       renderProductsBannerArt();
       renderAnnounceBar();
       applyTextsMap(state.siteContent.texts || {});
+      applyTextStyles(state.siteContent.textStyles || {});
       renderAll();
       if(!document.getElementById('pdOverlay').classList.contains('hide') && pdState.product){
         document.getElementById('pdRating').innerHTML = ratingBadgeHtml(pdState.product.id) || '';
@@ -2808,6 +2937,21 @@ html.tour-on,html.tour-on *{scroll-behavior:auto!important}
       });
     }
     return {ok:true};
+  }
+  function textKeyOf(el){ return el.id || ('about'+el.dataset.about); }
+  function textElByKey(key){ return document.getElementById(key) || document.querySelector('[data-about="'+key.replace('about','')+'"]'); }
+  function applyTextStyle(el, st){
+    st = st || {};
+    el.style.fontFamily = st.ff || '';
+    el.style.fontSize = st.fs ? (st.fs+'px') : '';
+    el.style.fontWeight = st.b ? '700' : '';
+    el.style.fontStyle = st.i ? 'italic' : '';
+    el.style.textAlign = st.al || '';
+    el.style.transform = (st.x||st.y) ? ('translate('+(st.x||0)+'px,'+(st.y||0)+'px)') : '';
+  }
+  function applyTextStyles(map){
+    Object.keys(map||{}).forEach(function(key){ var el = textElByKey(key); if(el) applyTextStyle(el, map[key]); });
+    try{ localStorage.setItem('lesatelie_text_styles', JSON.stringify(map||{})); }catch(e){}
   }
   function applyTextsMap(texts){
     Object.keys(texts).forEach(function(key){
@@ -2929,7 +3073,14 @@ html.tour-on,html.tour-on *{scroll-behavior:auto!important}
     document.getElementById('accountLoggedOut').classList.toggle('hide', loggedIn);
     document.getElementById('accountLoggedIn').classList.toggle('hide', !loggedIn);
     document.getElementById('sideOrdersBtn').classList.toggle('hide', !loggedIn);
-    if(loggedIn){
+    document.getElementById('pfLinks').classList.toggle('hide', !loggedIn);
+    if(typeof syncNotifToggle==='function') syncNotifToggle();
+    if(!loggedIn){
+      pfSetDirty(false);
+      var pv = document.getElementById('view-profile');
+      if(pv && !pv.classList.contains('hide')) setView('home');
+    }
+    if(loggedIn && !(pfDirty())){
       document.getElementById('accGreetName').textContent = currentUser.displayName || currentUser.email || '';
       document.getElementById('accGreetEmail').textContent = currentUser.email || '';
       document.getElementById('accPhone').value = (currentCustomer && currentCustomer.phone) || '';
@@ -2943,15 +3094,32 @@ html.tour-on,html.tour-on *{scroll-behavior:auto!important}
       document.getElementById('accCepStatus').textContent = '';
       pendingProfilePhoto = undefined;
       renderAccountPhotoPreview((currentCustomer && currentCustomer.photo) || '');
+      pfBaseline = pfSnapshot();
+      pfSetDirty(false);
+    } else if(loggedIn){
+      document.getElementById('accGreetName').textContent = currentUser.displayName || currentUser.email || '';
+      document.getElementById('accGreetEmail').textContent = currentUser.email || '';
     }
   }
+  /* ---- estado "alterado" do perfil ---- */
+  var pfBaseline = null, pfPhotoFile = null;
+  var PF_IDS = ['accPhone','accCep','accComplement','accStreet','accNumber','accNeighborhood','accCity','accState'];
+  function pfSnapshot(){ var o={}; PF_IDS.forEach(function(id){ o[id]=document.getElementById(id).value.trim(); }); return o; }
+  function pfDirty(){
+    if(pendingProfilePhoto !== undefined) return true;
+    if(!pfBaseline) return false;
+    var cur = pfSnapshot();
+    return PF_IDS.some(function(id){ return cur[id] !== pfBaseline[id]; });
+  }
+  function pfSetDirty(){ var bar=document.getElementById('pfSaveBar'); if(bar) bar.classList.toggle('hide', !pfDirty()); }
+  function pfRefresh(){ pfSetDirty(); }
 
   function renderAccountPhotoPreview(dataUrl){
     var wrap = document.getElementById('accPhotoPreviewWrap');
     if(dataUrl){
-      wrap.innerHTML = '<img src="'+dataUrl+'" style="width:100%;height:100%;object-fit:cover;">';
+      wrap.innerHTML = '<img src="'+dataUrl+'" alt="Foto de perfil">';
     } else {
-      wrap.innerHTML = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" style="width:28px;height:28px;color:var(--ink-soft);"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>';
+      wrap.innerHTML = '<svg class="pf-ph" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>';
     }
   }
 
@@ -3439,7 +3607,7 @@ html.tour-on,html.tour-on *{scroll-behavior:auto!important}
       if(digits.length !== 4){ errEl.textContent = 'Digite os 4 últimos números do telefone.'; return; }
       var tryFetch = function(){
         db.collection('orders').doc(orderId).get().then(function(snap){
-          if(!snap.exists){ errEl.textContent = 'Pedido não encontrado.'; return; }
+          if(!snap.exists || snap.data().deleted){ errEl.textContent = 'Pedido não encontrado.'; return; }
           var o = normalizeOrder(Object.assign({id:orderId}, snap.data()));
           if(!o.phoneLast4 || o.phoneLast4 !== digits){ errEl.textContent = 'Os números não conferem. Confira o link recebido.'; return; }
           renderPublicOrder(o);
@@ -3481,7 +3649,7 @@ html.tour-on,html.tour-on *{scroll-behavior:auto!important}
     if(v==='admin' && !state.isAdmin){ v='home'; }
     var incoming = document.getElementById('view-'+v);
     var changed = incoming && incoming.classList.contains('hide');
-    ['home','about','products','contact','admin'].forEach(function(name){
+    ['home','about','products','contact','admin','profile'].forEach(function(name){
       document.getElementById('view-'+name).classList.toggle('hide', name!==v);
     });
     if(changed){
@@ -4649,6 +4817,7 @@ html.tour-on,html.tour-on *{scroll-behavior:auto!important}
     try{
       var texts = JSON.parse(localStorage.getItem('lesatelie_texts')||'{}');
       applyTextsMap(texts);
+      applyTextStyles(JSON.parse(localStorage.getItem('lesatelie_text_styles')||'{}'));
     }catch(e){}
   }
 
@@ -4678,6 +4847,8 @@ html.tour-on,html.tour-on *{scroll-behavior:auto!important}
   function setAccMode(mode){
     accMode = mode;
     document.getElementById('accNameField').style.display = mode==='register' ? 'block' : 'none';
+    document.getElementById('accPhoneField').style.display = mode==='register' ? 'block' : 'none';
+    document.getElementById('accCepField').style.display = mode==='register' ? 'block' : 'none';
     document.getElementById('accSubmit').textContent = mode==='register' ? 'Criar conta' : 'Entrar';
   }
   document.getElementById('accTabLogin').addEventListener('click', function(){ setAccMode('login'); });
@@ -4690,6 +4861,7 @@ html.tour-on,html.tour-on *{scroll-behavior:auto!important}
     document.getElementById('passEyeHide').classList.toggle('hide', !toText);
   });
   document.getElementById('accountBtn').addEventListener('click', function(){
+    if(currentUser && !state.isAdmin){ setView('profile'); return; }
     document.getElementById('accError').style.display='none';
     document.getElementById('accountOverlay').classList.remove('hide');
   });
@@ -4702,15 +4874,25 @@ html.tour-on,html.tour-on *{scroll-behavior:auto!important}
     var name = document.getElementById('accName').value.trim();
     var errEl = document.getElementById('accError');
     errEl.style.display='none';
-    if(!email || !pass){ errEl.textContent='Preencha e-mail e senha.'; errEl.style.display='block'; return; }
+    var regPhone = document.getElementById('accRegPhone').value.trim();
+    var regCep = normalizeCep(document.getElementById('accRegCep').value);
+    function fail(m){ errEl.textContent=m; errEl.style.display='block'; }
+    if(!email || !pass){ fail('Preencha e-mail e senha.'); return; }
+    if(accMode==='register'){
+      if(name.length < 2){ fail('Informe seu nome.'); return; }
+      if(regPhone.replace(/\D/g,'').length < 10){ fail('Informe um telefone válido com DDD.'); return; }
+      if(regCep.length !== 8){ fail('Informe um CEP válido (8 dígitos).'); return; }
+    }
     var action = accMode==='register'
       ? auth.createUserWithEmailAndPassword(email, pass).then(function(cred){
-          if(name && cred.user){ return cred.user.updateProfile({displayName:name}); }
+          return cred.user.updateProfile({displayName:name}).then(function(){
+            return saveNewCustomer(cred.user, {name:name, phone:regPhone, cep:regCep});
+          });
         })
       : auth.signInWithEmailAndPassword(email, pass);
     action.then(function(){
       document.getElementById('accountOverlay').classList.add('hide');
-      document.getElementById('accEmail').value=''; document.getElementById('accPass').value=''; document.getElementById('accName').value='';
+      document.getElementById('accEmail').value=''; document.getElementById('accPass').value=''; document.getElementById('accName').value=''; document.getElementById('accRegPhone').value=''; document.getElementById('accRegCep').value='';
       toast(accMode==='register' ? 'Conta criada com sucesso!' : 'Login realizado!', 'success');
     }).catch(function(err){
       console.error('Erro de login/cadastro:', err);
@@ -4724,14 +4906,136 @@ html.tour-on,html.tour-on *{scroll-behavior:auto!important}
     var provider = new firebase.auth.GoogleAuthProvider();
     provider.setCustomParameters({prompt:'select_account'});
     document.getElementById('accError').style.display='none';
-    auth.signInWithPopup(provider).then(function(){
-      document.getElementById('accountOverlay').classList.add('hide');
-      toast('Login com Google realizado!', 'success');
+    auth.signInWithPopup(provider).then(function(cred){
+      var u = cred.user;
+      return db.collection('customers').doc(u.uid).get().then(function(snap){
+        var c = snap.exists ? snap.data() : {};
+        if(!c.phone || !normalizeCep(c.cep) || !(c.name || u.displayName)){
+          document.getElementById('accCName').value = c.name || u.displayName || '';
+          document.getElementById('accCPhone').value = c.phone || '';
+          document.getElementById('accCCep').value = formatCep(c.cep || '');
+          document.getElementById('accountLoggedOut').classList.add('hide');
+          document.getElementById('accComplete').classList.remove('hide');
+          return;
+        }
+        document.getElementById('accountOverlay').classList.add('hide');
+        toast('Login com Google realizado!', 'success');
+      });
     }).catch(function(err){
       console.error('Erro no login com Google:', err);
       var errEl = document.getElementById('accError');
       errEl.textContent = translateAuthError(err);
       errEl.style.display='block';
+    });
+  });
+
+  /* CEP pela localização: GPS do aparelho -> Nominatim (OpenStreetMap) -> ViaCEP. Sem chave de API. */
+  function cepFromLocation(){
+    return new Promise(function(resolve, reject){
+      if(!navigator.geolocation){ reject(new Error('Seu navegador não permite localização.')); return; }
+      navigator.geolocation.getCurrentPosition(function(pos){
+        var u = 'https://nominatim.openstreetmap.org/reverse?format=json&addressdetails=1&zoom=18&accept-language=pt-BR&lat='+pos.coords.latitude+'&lon='+pos.coords.longitude;
+        fetch(u).then(function(r){ if(!r.ok) throw new Error('x'); return r.json(); }).then(function(d){
+          var a = (d && d.address) || {}, pc = normalizeCep(a.postcode);
+          if(pc.length===8){ resolve(pc); return; }
+          var uf = ((a['ISO3166-2-lvl4']||'').split('-')[1]||'').toUpperCase();
+          var city = a.city || a.town || a.municipality || a.village || '', road = a.road || '';
+          if(!uf || !city || road.length<3){ reject(new Error('Não conseguimos achar seu CEP. Digite manualmente.')); return; }
+          return fetch('https://viacep.com.br/ws/'+uf+'/'+encodeURIComponent(city)+'/'+encodeURIComponent(road)+'/json/').then(function(r){ return r.json(); }).then(function(list){
+            var c = list && list[0] && normalizeCep(list[0].cep);
+            if(c && c.length===8) resolve(c); else reject(new Error('Não conseguimos achar seu CEP. Digite manualmente.'));
+          });
+        }).catch(function(){ reject(new Error('Não conseguimos achar seu CEP. Digite manualmente.')); });
+      }, function(err){
+        reject(new Error(err && err.code===1 ? 'Permissão de localização negada. Digite o CEP manualmente.' : 'Não foi possível obter sua localização.'));
+      }, {enableHighAccuracy:true, timeout:12000, maximumAge:60000});
+    });
+  }
+  document.addEventListener('click', function(e){
+    var b = e.target.closest('.cep-geo'); if(!b) return;
+    var input = document.getElementById(b.dataset.cepTarget), old = b.textContent;
+    b.disabled = true; b.textContent = 'Buscando sua localização...';
+    cepFromLocation().then(function(cep){
+      input.value = formatCep(cep);
+      input.dispatchEvent(new Event('input',{bubbles:true})); input.dispatchEvent(new Event('change',{bubbles:true}));
+      if(input.id==='accCep') input.dispatchEvent(new Event('blur')); // preenche rua/bairro/cidade
+      toast('CEP encontrado: '+formatCep(cep)+'. Confira se está certo.', 'success');
+    }).catch(function(err){ toast(err.message, 'error'); })
+      .then(function(){ b.disabled = false; b.textContent = old; });
+  });
+  function saveNewCustomer(user, data){
+    var doc = {name:data.name, email:user.email||'', phone:data.phone, cep:normalizeCep(data.cep)};
+    return db.collection('customers').doc(user.uid).set(doc, {merge:true}).then(function(){
+      return db.collection('customers').doc(user.uid).get();
+    }).then(function(snap){ currentCustomer = snap.exists ? snap.data() : doc; applyAccountUI(); });
+  }
+  document.getElementById('accCSubmit').addEventListener('click', function(){
+    var errEl = document.getElementById('accCError'); errEl.style.display='none';
+    function fail(m){ errEl.textContent=m; errEl.style.display='block'; }
+    var n = document.getElementById('accCName').value.trim(), p = document.getElementById('accCPhone').value.trim(), c = normalizeCep(document.getElementById('accCCep').value);
+    if(n.length<2){ fail('Informe seu nome.'); return; }
+    if(p.replace(/\D/g,'').length<10){ fail('Informe um telefone válido com DDD.'); return; }
+    if(c.length!==8){ fail('Informe um CEP válido (8 dígitos).'); return; }
+    if(!currentUser){ fail('Sessão expirada. Entre novamente.'); return; }
+    var u = currentUser;
+    (u.displayName===n ? Promise.resolve() : u.updateProfile({displayName:n})).then(function(){ return saveNewCustomer(u,{name:n,phone:p,cep:c}); }).then(function(){
+      document.getElementById('accComplete').classList.add('hide');
+      document.getElementById('accountLoggedOut').classList.remove('hide');
+      document.getElementById('accountOverlay').classList.add('hide');
+      toast('Cadastro concluído!', 'success');
+    }).catch(function(){ fail('Não foi possível salvar agora. Tente de novo.'); });
+  });
+  document.getElementById('accountClose').addEventListener('click', function(){
+    document.getElementById('accComplete').classList.add('hide');
+    document.getElementById('accountLoggedOut').classList.remove('hide');
+  });
+  ['accRegCep','accCCep'].forEach(function(id){ document.getElementById(id).addEventListener('blur', function(){ this.value = formatCep(this.value); }); });
+
+  /* ----- Notificações (opt-in, só logado). Avisa mudanças de status com o site aberto. ----- */
+  var notifUnsub = null;
+  function stopOrderNotifs(){ if(notifUnsub){ notifUnsub(); notifUnsub = null; } }
+  function startOrderNotifs(){
+    stopOrderNotifs();
+    if(!db || !currentUser || !('Notification' in window) || Notification.permission !== 'granted') return;
+    var seen = null, uid = currentUser.uid;
+    notifUnsub = db.collection('orders').where('uid','==',uid).onSnapshot(function(snap){
+      var cur = {};
+      snap.forEach(function(d){ var o = d.data(); if(o.deleted) return; cur[d.id] = (o.productionStatus||'')+'|'+(o.paymentStatus||''); });
+      if(seen){
+        snap.docChanges().forEach(function(ch){
+          if(ch.type!=='modified' || ch.doc.data().deleted) return;
+          var o = ch.doc.data();
+          if(seen[ch.doc.id] === cur[ch.doc.id]) return;
+          var lbl = (PRODUCTION_LABELS && PRODUCTION_LABELS[o.productionStatus]) || o.productionStatus || 'atualizado';
+          var no = o.orderNumber ? '#'+String(o.orderNumber).padStart(6,'0') : '';
+          try{ new Notification('Lesateliê — pedido '+no, {body:'Status: '+lbl}); }catch(e){}
+        });
+      }
+      seen = cur;
+    }, function(){});
+  }
+  function syncNotifToggle(){
+    var card = document.getElementById('pfNotifCard'), t = document.getElementById('pfNotifToggle');
+    var on = !!(currentUser && currentCustomer && currentCustomer.notifications) && 'Notification' in window && Notification.permission==='granted';
+    card.classList.toggle('hide', !currentUser);
+    t.checked = on;
+    if(on) startOrderNotifs(); else stopOrderNotifs();
+  }
+  document.getElementById('pfNotifToggle').addEventListener('change', function(){
+    var t = this, msg = document.getElementById('pfNotifMsg'); msg.style.display='none';
+    if(!currentUser || !db){ t.checked = false; return; }
+    function persist(v){
+      return db.collection('customers').doc(currentUser.uid).set({notifications:v},{merge:true}).then(function(){
+        currentCustomer = currentCustomer || {}; currentCustomer.notifications = v;
+        toast(v ? 'Notificações ativadas.' : 'Notificações desativadas.', 'success');
+        syncNotifToggle();
+      }).catch(function(){ t.checked = !v; toast('Não foi possível salvar sua preferência.', 'error'); });
+    }
+    if(!t.checked){ persist(false); return; }
+    if(!('Notification' in window)){ t.checked=false; msg.textContent='Este navegador não oferece notificações.'; msg.style.display='block'; return; }
+    Notification.requestPermission().then(function(p){
+      if(p==='granted'){ persist(true); }
+      else { t.checked=false; msg.textContent='Permissão negada. Libere as notificações nas configurações do navegador para ativar.'; msg.style.display='block'; }
     });
   });
 
@@ -4755,21 +5059,53 @@ html.tour-on,html.tour-on *{scroll-behavior:auto!important}
     });
   });
 
-  document.getElementById('accPhotoFile').addEventListener('change', function(e){
-    var file = e.target.files && e.target.files[0];
-    if(!file) return;
+  function pfOpenCropper(file){
     openImageCropper(file, {shape:'circle', stageW:240, stageH:240, outW:400, outH:400, quality:0.85, title:'Ajustar foto de perfil'}).then(function(dataUrl){
-      if(dataUrl === CROP_CANCELLED) return; // usuário clicou Cancelar: mantém a foto atual
+      if(dataUrl === CROP_CANCELLED) return; // cancelou: mantém a foto atual
+      pfPhotoFile = file;
       pendingProfilePhoto = dataUrl;
       renderAccountPhotoPreview(dataUrl);
+      pfRefresh();
     }).catch(function(err){
       toast(err.message || 'Não foi possível processar esta foto.', 'error');
-    }).finally(function(){ document.getElementById('accPhotoFile').value = ''; });
+    });
+  }
+  var pfAvatar = document.getElementById('accPhotoPreviewWrap');
+  function pfPick(){ document.getElementById('accPhotoFile').click(); }
+  pfAvatar.addEventListener('click', function(){
+    // toque no celular: 1º toque mostra a camada com o +, 2º abre a galeria
+    if(window.matchMedia('(hover: none)').matches && !pfAvatar.classList.contains('touched')){ pfAvatar.classList.add('touched'); setTimeout(function(){ pfAvatar.classList.remove('touched'); }, 4000); return; }
+    pfAvatar.classList.remove('touched'); pfPick();
+  });
+  pfAvatar.addEventListener('keydown', function(e){ if(e.key==='Enter' || e.key===' '){ e.preventDefault(); pfPick(); } });
+  document.getElementById('accPhotoChange').addEventListener('click', pfPick);
+  document.getElementById('accPhotoFile').addEventListener('change', function(e){
+    var file = e.target.files && e.target.files[0];
+    e.target.value = '';
+    if(file) pfOpenCropper(file);
+  });
+  document.getElementById('accPhotoEdit').addEventListener('click', function(){
+    if(pfPhotoFile && pendingProfilePhoto){ pfOpenCropper(pfPhotoFile); return; }
+    var src = pendingProfilePhoto || (currentCustomer && currentCustomer.photo);
+    if(!src){ pfPick(); return; }
+    fetch(src).then(function(r){ return r.blob(); }).then(function(b){ pfOpenCropper(new File([b], 'foto.jpg', {type:b.type||'image/jpeg'})); })
+      .catch(function(){ toast('Não foi possível abrir a foto para edição.', 'error'); });
   });
   document.getElementById('accPhotoRemove').addEventListener('click', function(){
-    pendingProfilePhoto = '';
+    var had = (currentCustomer && currentCustomer.photo) || pendingProfilePhoto;
+    if(!had) return;
+    pendingProfilePhoto = ''; pfPhotoFile = null;
     renderAccountPhotoPreview('');
+    pfRefresh();
   });
+  PF_IDS.forEach(function(id){ var el=document.getElementById(id); el.addEventListener('input', pfRefresh); el.addEventListener('change', pfRefresh); });
+  document.getElementById('accDiscardProfile').addEventListener('click', function(){
+    pendingProfilePhoto = undefined; pfPhotoFile = null;
+    PF_IDS.forEach(function(id){ document.getElementById(id).value = (pfBaseline && pfBaseline[id]) || ''; });
+    renderAccountPhotoPreview((currentCustomer && currentCustomer.photo) || '');
+    pfRefresh();
+  });
+  document.getElementById('pfOrders').addEventListener('click', function(){ openMyOrders(); });
 
   document.getElementById('accSaveProfile').addEventListener('click', function(){
     if(!currentUser || !db) return;
@@ -4795,7 +5131,9 @@ html.tour-on,html.tour-on *{scroll-behavior:auto!important}
     db.collection('customers').doc(currentUser.uid).set(currentCustomer, {merge:true}).then(function(){
       if(pendingProfilePhoto === ''){ delete currentCustomer.photo; }
       else if(pendingProfilePhoto){ currentCustomer.photo = pendingProfilePhoto; }
-      pendingProfilePhoto = undefined;
+      pendingProfilePhoto = undefined; pfPhotoFile = null;
+      pfBaseline = pfSnapshot();
+      pfRefresh();
       toast('Dados salvos!', 'success');
     }).catch(function(){ toast('Não foi possível salvar seus dados agora.', 'error'); });
   });
@@ -4803,6 +5141,8 @@ html.tour-on,html.tour-on *{scroll-behavior:auto!important}
   document.getElementById('accLogout').addEventListener('click', function(){
     if(auth) auth.signOut();
     document.getElementById('accountOverlay').classList.add('hide');
+    pendingProfilePhoto = undefined; pfPhotoFile = null; pfBaseline = null;
+    setView('home');
     toast('Você saiu da sua conta.');
   });
 
@@ -4831,7 +5171,7 @@ html.tour-on,html.tour-on *{scroll-behavior:auto!important}
     body.innerHTML = '<p style="color:var(--ink-soft);font-size:13px;">Carregando...</p>';
     db.collection('orders').where('uid','==',currentUser.uid).get().then(function(snap){
       var orders = [];
-      snap.forEach(function(doc){ orders.push(normalizeOrder(Object.assign({id:doc.id}, doc.data()))); });
+      snap.forEach(function(doc){ if(doc.data().deleted) return; orders.push(normalizeOrder(Object.assign({id:doc.id}, doc.data()))); });
       orders.sort(function(a,b){ return (b.createdAtMs||0)-(a.createdAtMs||0); });
       myOrdersCache = orders;
       renderOrderTabs();
@@ -4969,7 +5309,7 @@ html.tour-on,html.tour-on *{scroll-behavior:auto!important}
     Promise.all([db.collection('orders').get(), metaRef().get()]).then(function(res){
       var snap=res[0], mSnap=res[1];
       var orders = [];
-      snap.forEach(function(doc){ orders.push(normalizeOrder(Object.assign({id:doc.id}, doc.data()))); });
+      snap.forEach(function(doc){ if(doc.data().deleted) return; orders.push(normalizeOrder(Object.assign({id:doc.id}, doc.data()))); });
       // busca os dados privados (nome/telefone/endereço) de cada pedido antes de exibir/
       // usar a lista — eles não vêm mais no documento público do pedido.
       return Promise.all(orders.map(attachOrderPrivate)).then(function(){ return {orders: orders, mSnap: mSnap}; });
@@ -5006,6 +5346,7 @@ html.tour-on,html.tour-on *{scroll-behavior:auto!important}
     if(o.productionStatus!=='cancelado' && o.productionStatus!=='entregue'){
       btns.push('<button class="btn btn-outline" data-order-cancel-admin="'+o.id+'" style="font-size:11.5px;padding:6px 10px;color:var(--badge);">Cancelar pedido</button>');
     }
+    btns.push('<button class="btn btn-outline" data-order-delete-admin="'+o.id+'" style="font-size:11.5px;padding:6px 10px;color:var(--badge);border-color:var(--badge);">Excluir venda</button>');
     return btns.join(' ');
   }
   function renderAdminOrders(orders){
@@ -5058,6 +5399,21 @@ html.tour-on,html.tour-on *{scroll-behavior:auto!important}
     if(advanceBtn){
       advanceProductionStage(advanceBtn.dataset.advance, advanceBtn.dataset.next).then(function(){ toast('Status atualizado.', 'success'); notifyFreshOrder(advanceBtn.dataset.advance); openAdminOrders(); })
         .catch(function(e){ console.error(e); toast('Não foi possível atualizar o status.'+errDetail(e), 'error'); });
+      return;
+    }
+    var delBtn = e.target.closest('[data-order-delete-admin]');
+    if(delBtn){
+      if(!state.isAdmin) return;
+      var delId = delBtn.dataset.orderDeleteAdmin;
+      var delO = (adminOrdersCache||[]).filter(function(x){ return x.id===delId; })[0] || {id:delId};
+      var delNo = delO.orderNumber ? '#'+String(delO.orderNumber).padStart(6,'0') : String(delId).slice(0,6);
+      var delWho = (delO.customer && delO.customer.name) || delO.customerEmail || '';
+      var delDate = delO.createdAtMs ? new Date(delO.createdAtMs).toLocaleString('pt-BR') : '';
+      confirmDialog('Excluir a venda '+delNo+(delWho?' de '+delWho:'')+(delDate?' ('+delDate+')':'')+'? Ela sairá do histórico e das estatísticas.', function(){
+        if(!state.isAdmin) return;
+        deleteOrder(delId).then(function(){ toast('Venda excluída.', 'success'); openAdminOrders(); })
+          .catch(function(err){ console.error(err); toast('Não foi possível excluir a venda.'+errDetail(err), 'error'); });
+      });
       return;
     }
     var cancelBtn = e.target.closest('[data-order-cancel-admin]');
@@ -5528,6 +5884,7 @@ html.tour-on,html.tour-on *{scroll-behavior:auto!important}
     db.collection('orders').get().then(function(snap){
       salesOrders = [];
       snap.forEach(function(d){
+        if(d.data().deleted) return;
         var o = normalizeOrder(Object.assign({id:d.id}, d.data()));
         if(o.paymentStatus==='aprovado' && o.productionStatus!=='cancelado') salesOrders.push(o);
       });
@@ -5673,8 +6030,9 @@ html.tour-on,html.tour-on *{scroll-behavior:auto!important}
   function checkFirstPurchase(){
     if(!db || !currentUser || state.firstPurchaseChecked) return;
     state.firstPurchaseChecked = true;
-    db.collection('orders').where('uid','==',currentUser.uid).limit(1).get().then(function(snap){
-      state.isFirstPurchase = snap.empty;
+    db.collection('orders').where('uid','==',currentUser.uid).get().then(function(snap){
+      var hasActive = false; snap.forEach(function(d){ if(!d.data().deleted) hasActive = true; });
+      state.isFirstPurchase = !hasActive;
       if(!document.getElementById('cartOverlay').classList.contains('hide')) renderCart();
     }).catch(function(){ /* silencioso: só deixa de aplicar o desconto automático */ });
   }
@@ -6269,7 +6627,7 @@ html.tour-on,html.tour-on *{scroll-behavior:auto!important}
   var SOCIAL_LINKS = { instagram:'https://www.instagram.com/les_atelie', facebook:'', tiktok:'', youtube:'', pinterest:'' };
   // Textos das páginas de informação — são rascunhos: revise e ajuste para as regras reais da loja.
   var INFO_PAGES = {
-    privacy:{t:'Política de Privacidade', b:['Usamos seu nome, telefone, e-mail e endereço apenas para processar pedidos, entregar e entrar em contato sobre a sua compra.','Não vendemos nem compartilhamos seus dados com terceiros para publicidade. Os dados ficam guardados em serviços seguros do Google (Firebase).','Para consultar, corrigir ou excluir seus dados, escreva para contato@lesatelie.com.']},
+    privacy:{t:'Política de Privacidade', b:['Usamos seu nome, telefone, e-mail e endereço apenas para processar pedidos, entregar e entrar em contato sobre a sua compra.','Não vendemos nem compartilhamos seus dados com terceiros para publicidade. Os dados ficam guardados em serviços seguros do Google (Firebase).','Para consultar, corrigir ou excluir seus dados, escreva para lesa.atelie@gmail.com.']},
     terms:{t:'Termos de Uso', b:['Todas as peças são feitas à mão e sob encomenda; pequenas variações de tom, tamanho e acabamento fazem parte do artesanal.','O prazo de produção começa depois da confirmação do pagamento e é combinado com você pelo WhatsApp.','Ao finalizar um pedido, você confirma que os dados informados (endereço, contato, cores e modelo) estão corretos.']},
     returns:{t:'Trocas e Devoluções', b:['Se a peça chegar com defeito ou diferente do combinado, fale com a gente pelo WhatsApp em até 7 dias após o recebimento.','Peças personalizadas feitas sob encomenda podem ter condições específicas, que combinamos com você antes de produzir.']},
     shipping:{t:'Entrega e Prazos', b:['O valor do frete é calculado conforme a região e aparece no carrinho antes de você finalizar o pedido.','Como cada peça é feita à mão, o prazo de produção varia conforme o modelo. Informamos o prazo estimado no atendimento após o pedido.']}
@@ -6366,7 +6724,7 @@ html.tour-on,html.tour-on *{scroll-behavior:auto!important}
       var d = read(); if(!d) return;
       if(trySharePhotos(d, body(d))){ toast('Escolha o app de e-mail para enviar com as fotos.'); return; }
       if(activeRefs().length) toast('Anexe as fotos no e-mail que vai abrir.');
-      window.location.href = 'mailto:contato@lesatelie.com?subject=' + encodeURIComponent('[Site] ' + d.subject + ' - ' + d.name) + '&body=' + encodeURIComponent(body(d));
+      window.location.href = 'mailto:lesa.atelie@gmail.com?subject=' + encodeURIComponent('[Site] ' + d.subject + ' - ' + d.name) + '&body=' + encodeURIComponent(body(d));
     });
     ['ctName','ctMsg'].forEach(function(id){
       $(id).addEventListener('input', function(){ this.classList.remove('invalid'); $('ctErr').textContent = ''; });
@@ -6439,6 +6797,79 @@ html.tour-on,html.tour-on *{scroll-behavior:auto!important}
     document.getElementById('cbPicker').addEventListener('input', function(e){ apply(e.target.value); });
   })();
 
+  /* ---------------- FORMATAÇÃO E POSIÇÃO DOS TEXTOS (administrador) ----------------
+     Estilo por caixa em siteContent.textStyles[chave] = {ff,fs,b,i,al,x,y} -> Firestore (todos os aparelhos). */
+  (function initTextBox(){
+    if(!document.getElementById('cbFmt')) return;
+    var cur = null, moving = false, $ = function(id){ return document.getElementById(id); };
+    function ed(node){ var e = node && (node.nodeType===1 ? node : node.parentElement); return (e && e.closest) ? e.closest('.admin-editable') : null; }
+    function styles(){ if(!state.siteContent) state.siteContent = {}; return state.siteContent.textStyles || (state.siteContent.textStyles = {}); }
+    function get(el){ return Object.assign({}, styles()[textKeyOf(el)] || {}); }
+    function refreshUI(){
+      var st = cur ? get(cur) : {};
+      $('cbFont').value = st.ff || '';
+      $('cbSize').textContent = cur ? Math.round(st.fs || parseFloat(getComputedStyle(cur).fontSize)) : '–';
+      $('cbBold').classList.toggle('on', !!st.b); $('cbItalic').classList.toggle('on', !!st.i);
+      document.querySelectorAll('#cbFmt [data-align]').forEach(function(b){ b.classList.toggle('on', b.dataset.align===st.al); });
+      $('cbMove').classList.toggle('on', moving);
+    }
+    function commit(st){
+      if(!cur) return;
+      var map = Object.assign({}, styles()); map[textKeyOf(cur)] = st;
+      applyTextStyle(cur, st);
+      saveSiteContentField('textStyles', map);
+      try{ localStorage.setItem('lesatelie_text_styles', JSON.stringify(map)); }catch(e){}
+      refreshUI();
+    }
+    function setMoving(on){
+      moving = !!on && !!cur;
+      document.querySelectorAll('.admin-editable').forEach(function(el){
+        el.classList.toggle('tx-moving', moving && el===cur);
+        if(state.isAdmin) el.setAttribute('contenteditable', (moving && el===cur) ? 'false' : 'true');
+      });
+      refreshUI();
+    }
+    document.addEventListener('selectionchange', function(){
+      if(!state.isAdmin || moving) return;
+      var sel = window.getSelection(); if(!sel || !sel.rangeCount) return;
+      var el = ed(sel.anchorNode); if(el && el!==cur){ cur = el; refreshUI(); } else if(el){ cur = el; }
+    });
+    document.addEventListener('focusin', function(e){ var el = ed(e.target); if(el && state.isAdmin && !moving){ cur = el; refreshUI(); } });
+    $('colorBar').addEventListener('pointerdown', function(e){ if(e.target.tagName!=='INPUT' && e.target.tagName!=='SELECT') e.preventDefault(); });
+    $('cbFont').addEventListener('change', function(){ var st = get(cur||{}); if(!cur) return; st.ff = this.value; if(!st.ff) delete st.ff; commit(st); });
+    function bump(d){ if(!cur) return; var st = get(cur), base = st.fs || Math.round(parseFloat(getComputedStyle(cur).fontSize)); st.fs = Math.max(10, Math.min(96, base+d)); commit(st); }
+    $('cbSmaller').addEventListener('click', function(){ bump(-1); });
+    $('cbBigger').addEventListener('click', function(){ bump(1); });
+    $('cbBold').addEventListener('click', function(){ if(!cur) return; var st = get(cur); st.b = !st.b; commit(st); });
+    $('cbItalic').addEventListener('click', function(){ if(!cur) return; var st = get(cur); st.i = !st.i; commit(st); });
+    document.querySelectorAll('#cbFmt [data-align]').forEach(function(b){ b.addEventListener('click', function(){ if(!cur) return; var st = get(cur); st.al = (st.al===b.dataset.align) ? '' : b.dataset.align; if(!st.al) delete st.al; commit(st); }); });
+    $('cbMove').addEventListener('click', function(){ setMoving(!moving); });
+    $('cbResetBox').addEventListener('click', function(){ if(!cur) return; commit({}); });
+    // arrastar (mouse e toque) enquanto "Mover" está ligado
+    var drag = null;
+    document.addEventListener('pointerdown', function(e){
+      if(!state.isAdmin || !moving || !cur) return;
+      if(!cur.contains(e.target)) return;
+      e.preventDefault(); e.stopPropagation();
+      var st = get(cur); drag = {sx:e.clientX, sy:e.clientY, x:st.x||0, y:st.y||0, st:st};
+      try{ cur.setPointerCapture(e.pointerId); }catch(_){}
+    }, true);
+    document.addEventListener('pointermove', function(e){
+      if(!drag) return;
+      var x = Math.round(drag.x + e.clientX - drag.sx), y = Math.round(drag.y + e.clientY - drag.sy);
+      cur.style.transform = 'translate('+x+'px,'+y+'px)'; drag.nx = x; drag.ny = y;
+    });
+    function endDrag(){
+      if(!drag) return;
+      var d = drag; drag = null;
+      if(d.nx==null) return;
+      d.st.x = d.nx; d.st.y = d.ny; commit(d.st);
+    }
+    document.addEventListener('pointerup', endDrag); document.addEventListener('pointercancel', endDrag);
+    // clicar fora desliga o modo mover (bar some pelo handler da cor)
+    document.addEventListener('pointerdown', function(e){ if(moving && !drag && !$('colorBar').contains(e.target) && !(cur && cur.contains(e.target))){ setMoving(false); } });
+  })();
+
   /* ---------------- ADMIN: menu lateral + Visão geral (dashboard) ---------------- */
   (function initAdminShell(){
     var side = document.getElementById('adSide'), scrim = document.getElementById('adScrim'), btn = document.getElementById('adMenuBtn');
@@ -6460,7 +6891,7 @@ html.tour-on,html.tour-on *{scroll-behavior:auto!important}
     body.innerHTML = '<div class="ad-kpis"><div class="ad-skel" style="min-height:110px"></div><div class="ad-skel" style="min-height:110px"></div><div class="ad-skel" style="min-height:110px"></div><div class="ad-skel" style="min-height:110px"></div></div><div class="ad-skel" style="min-height:240px"></div>';
     db.collection('orders').get().then(function(snap){
       var orders = [];
-      snap.forEach(function(d){ orders.push(normalizeOrder(Object.assign({id:d.id}, d.data()))); });
+      snap.forEach(function(d){ if(d.data().deleted) return; orders.push(normalizeOrder(Object.assign({id:d.id}, d.data()))); });
       orders.sort(function(a,b){ return (b.createdAtMs||0)-(a.createdAtMs||0); });
       // nome do cliente fica em documento privado: só busca para os pedidos recentes exibidos
       return Promise.all(orders.slice(0,5).map(attachOrderPrivate)).then(function(){ return orders; });
@@ -6628,7 +7059,12 @@ html.tour-on,html.tour-on *{scroll-behavior:auto!important}
     return null;
   }
   function clamp(v,a,b){return Math.max(a,Math.min(b,v));}
-  function safeB(){ return el.probe?(parseFloat(getComputedStyle(el.probe).paddingBottom)||0):0; }
+  function safeB(){
+    var base = el.probe?(parseFloat(getComputedStyle(el.probe).paddingBottom)||0):0;
+    // SOMENTE celular: sobe o cartão acima da etiqueta do Netlify (canto inferior esquerdo). Desktop inalterado.
+    var extra = innerWidth<700 ? Math.round(Math.min(72, Math.max(56, innerHeight*0.08))) : 0;
+    return base + extra;
+  }
   function headerBottom(){
     var h=$('header.site'); if(!h) return 0;
     var p=getComputedStyle(h).position;
