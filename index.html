@@ -105,27 +105,34 @@
 
 
   /* ---------- perfil (página inteira) ---------- */
-  .profile-page{max-width:760px; padding-top:34px; padding-bottom:110px;}
-  .pf-head{display:flex; align-items:center; gap:26px; margin-bottom:26px; flex-wrap:wrap;}
-  .pf-avatar{position:relative; width:150px; height:150px; border-radius:50%; overflow:hidden; background:var(--rose-pale); flex:none; display:flex; align-items:center; justify-content:center; cursor:pointer; box-shadow:0 8px 24px rgba(60,40,30,.14); outline:none;}
+  /* só na página de perfil: cabeçalho mostra apenas logo + menu lateral */
+  body.on-profile nav.main{display:none !important;}
+  body.on-profile .menu-btn{display:inline-flex !important;}
+  .pf-back{display:inline-flex;align-items:center;gap:8px;background:none;border:1px solid var(--line);border-radius:999px;padding:8px 16px 8px 12px;font:inherit;font-weight:600;color:var(--ink);cursor:pointer;margin-bottom:18px;transition:background .15s;}
+  .pf-back:hover{background:var(--rose-pale);}
+  .profile-page{max-width:760px; padding-top:28px; padding-bottom:110px; position:relative; z-index:0;}
+  .pf-head{position:relative; display:block; background:var(--card); border:1px solid var(--line); border-radius:26px; padding:118px 28px 26px 190px; margin-bottom:20px; overflow:hidden; box-shadow:0 10px 30px rgba(60,40,30,.07); min-height:190px;}
+  .pf-head::before{content:''; position:absolute; left:0; right:0; top:0; height:96px; background:linear-gradient(120deg,var(--rose-pale),var(--ad-lav,#E9DFF6) 60%,var(--hdr-bg,#F3E2CB)); }
+  .pf-avatar{position:absolute; left:28px; top:34px; width:136px; height:136px; border-radius:50%; overflow:hidden; background:var(--rose-pale); display:flex; align-items:center; justify-content:center; cursor:pointer; border:5px solid var(--card); box-shadow:0 8px 22px rgba(60,40,30,.18); outline:none; z-index:1;}
   .pf-avatar img{width:100%; height:100%; object-fit:cover; display:block;}
-  .pf-avatar svg.pf-ph{width:60px; height:60px; color:var(--ink-soft);}
-  .pf-avatar::after{content:'+'; position:absolute; inset:0; display:flex; align-items:center; justify-content:center; background:rgba(35,26,23,.45); color:#fff; font-size:54px; font-weight:300; line-height:1; opacity:0; transition:opacity .2s ease;}
+  .pf-avatar svg.pf-ph{width:54px; height:54px; color:var(--ink-soft);}
+  .pf-avatar::after{content:'+'; position:absolute; inset:0; display:flex; align-items:center; justify-content:center; background:rgba(35,26,23,.45); color:#fff; font-size:50px; font-weight:300; line-height:1; opacity:0; transition:opacity .2s ease;}
   .pf-avatar:hover::after, .pf-avatar:focus-visible::after, .pf-avatar.touched::after{opacity:1;}
-  .pf-head-text{flex:1; min-width:220px;}
-  .pf-title{font-family:var(--font-display); margin:0 0 4px; font-size:28px;}
-  .pf-email{color:var(--ink-soft); font-size:13.5px; margin:0 0 14px;}
+  .pf-head-text{position:relative; min-width:0;}
+  .pf-title{font-family:var(--font-display); margin:0 0 2px; font-size:26px; overflow-wrap:anywhere;}
+  .pf-email{color:var(--ink-soft); font-size:13.5px; margin:0 0 14px; overflow-wrap:anywhere;}
   .pf-photo-actions{display:flex; gap:8px; flex-wrap:wrap;}
-  .pf-photo-actions .btn{font-size:12.5px; padding:7px 14px;}
-  .pf-card{background:var(--card); border:1px solid var(--line); border-radius:20px; padding:24px; box-shadow:0 6px 22px rgba(60,40,30,.06);}
-  .pf-sub{font-family:var(--font-display); margin:0 0 16px; font-size:18px;}
+  .pf-photo-actions .btn{font-size:12.5px; padding:7px 14px; border-radius:999px;}
+  .pf-card{background:var(--card); border:1px solid var(--line); border-radius:22px; padding:26px; box-shadow:0 6px 22px rgba(60,40,30,.06);}
+  .pf-sub{font-family:var(--font-display); margin:0 0 18px; font-size:18px; display:flex; align-items:center; gap:10px;}
+  .pf-sub::before{content:''; width:4px; height:20px; border-radius:4px; background:var(--rose-dark);}
   .cep-geo{display:block;margin-top:6px;background:none;border:0;padding:2px 0;font:inherit;font-size:12.5px;font-weight:600;color:var(--ad-lav-d,var(--rose-dark));cursor:pointer;text-align:left;}
   .cep-geo[disabled]{opacity:.6;cursor:wait;}
   .pf-links{display:flex; gap:10px; flex-wrap:wrap; margin-top:18px;}
   .pf-savebar{position:fixed; left:0; right:0; bottom:0; z-index:60; display:flex; align-items:center; justify-content:space-between; gap:12px; flex-wrap:wrap; padding:12px clamp(16px,5vw,32px) calc(12px + env(safe-area-inset-bottom,0px)); background:var(--card); border-top:1px solid var(--line); box-shadow:0 -6px 20px rgba(60,40,30,.10); font-size:13.5px;}
   .pf-savebar.hide{display:none;}
   .pf-savebtns{display:flex; gap:8px;}
-  @media (max-width:560px){ .pf-head{flex-direction:column; text-align:center;} .pf-photo-actions{justify-content:center;} .pf-savebar{bottom:56px;} .profile-page .form-grid{grid-template-columns:1fr;} }
+  @media (max-width:560px){ .pf-head{padding:112px 18px 22px; text-align:center;} .pf-avatar{left:50%; transform:translateX(-50%); top:30px;} .pf-photo-actions{justify-content:center;} .pf-savebar{bottom:56px;} .profile-page .form-grid{grid-template-columns:1fr;} }
 
   /* ---------- header ---------- */
   header.site{
@@ -1453,6 +1460,7 @@ html.tour-on,html.tour-on *{scroll-behavior:auto!important}
   <!-- HOME -->
   <div id="view-profile" class="hide">
     <section class="wrap profile-page">
+      <button type="button" class="pf-back" id="pfBack" aria-label="Voltar"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="19" y1="12" x2="5" y2="12"/><polyline points="12 19 5 12 12 5"/></svg><span>Voltar</span></button>
       <div class="pf-head">
         <div class="pf-avatar" id="accPhotoPreviewWrap" role="button" tabindex="0" aria-label="Alterar foto de perfil"></div>
         <input type="file" id="accPhotoFile" accept="image/*" hidden>
@@ -3645,8 +3653,12 @@ html.tour-on,html.tour-on *{scroll-behavior:auto!important}
   });
 
   /* ---------------- RENDER: nav / views ---------------- */
+  var viewBeforeProfile = 'home', currentViewName = 'home';
   function setView(v){
     if(v==='admin' && !state.isAdmin){ v='home'; }
+    if(v==='profile' && currentViewName!=='profile') viewBeforeProfile = currentViewName;
+    currentViewName = v;
+    document.body.classList.toggle('on-profile', v==='profile');
     var incoming = document.getElementById('view-'+v);
     var changed = incoming && incoming.classList.contains('hide');
     ['home','about','products','contact','admin','profile'].forEach(function(name){
@@ -5105,6 +5117,7 @@ html.tour-on,html.tour-on *{scroll-behavior:auto!important}
     renderAccountPhotoPreview((currentCustomer && currentCustomer.photo) || '');
     pfRefresh();
   });
+  document.getElementById('pfBack').addEventListener('click', function(){ setView(viewBeforeProfile && viewBeforeProfile!=='profile' ? viewBeforeProfile : 'home'); });
   document.getElementById('pfOrders').addEventListener('click', function(){ openMyOrders(); });
 
   document.getElementById('accSaveProfile').addEventListener('click', function(){
