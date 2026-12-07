@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="pt-BR">
+<html lang="pt-BR" data-theme="light">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -1511,6 +1511,31 @@ html.tour-on,html.tour-on *{scroll-behavior:auto!important}
     <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12"/><path d="M7 10l5 5 5-5"/><path d="M5 21h14"/></svg>
     <span>Instalar app</span>
   </button>
+  <button class="side-menu-item" id="settingsBtn" aria-expanded="false" aria-controls="settingsPanel">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><line x1="4" y1="6" x2="20" y2="6"/><line x1="4" y1="12" x2="20" y2="12"/><line x1="4" y1="18" x2="20" y2="18"/><circle cx="9" cy="6" r="2" fill="var(--panel)"/><circle cx="15" cy="12" r="2" fill="var(--panel)"/><circle cx="8" cy="18" r="2" fill="var(--panel)"/></svg>
+    <span>Configurações</span>
+    <svg class="set-chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="6 9 12 15 18 9"/></svg>
+  </button>
+  <div class="settings-panel" id="settingsPanel" aria-hidden="true" inert>
+    <div class="set-inner">
+      <div class="set-group">
+        <span class="set-label">Idioma</span>
+        <div class="lang-cards" id="langSeg" role="group" aria-label="Idioma">
+          <button type="button" data-lang="pt" lang="pt" aria-pressed="true"><b>PT</b><span>Português</span><i aria-hidden="true"></i></button>
+          <button type="button" data-lang="en" lang="en" aria-pressed="false"><b>EN</b><span>English</span><i aria-hidden="true"></i></button>
+          <button type="button" data-lang="es" lang="es" aria-pressed="false"><b>ES</b><span>Español</span><i aria-hidden="true"></i></button>
+        </div>
+      </div>
+      <div class="set-group" id="ttsRow">
+        <span class="set-label">Acessibilidade</span>
+        <div class="set-row">
+          <span class="set-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 5 6 9H3v6h3l5 4z"/><path d="M15.5 8.5a5 5 0 0 1 0 7"/><path d="M18.5 5.5a9 9 0 0 1 0 13"/></svg></span>
+          <span class="set-txt"><b>Leitor de áudio</b><small>Lê a página em voz alta</small></span>
+          <button type="button" class="set-switch" id="ttsToggle" role="switch" aria-checked="false" aria-pressed="false" aria-label="Ouvir o site em voz alta" title="Ouvir o site em voz alta"><i></i></button>
+        </div>
+      </div>
+    </div>
+  </div>
   <button class="side-menu-item" id="adminToggle" title="Área do administrador">
     <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>
     <span>Área do administrador</span>
@@ -2264,53 +2289,91 @@ html.tour-on,html.tour-on *{scroll-behavior:auto!important}
 
 <!-- ADMIN PRODUCT FORM -->
 <div class="overlay center hide" id="prodFormOverlay">
-  <div class="modal-card" style="display:block; padding:26px; width:520px; max-height:86vh; overflow-y:auto;">
-    <button class="modal-close" id="prodFormClose"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg></button>
-    <h3 id="prodFormTitle" style="font-family:var(--font-display); margin:0 0 16px;">Novo produto</h3>
-    <div class="form-grid">
-      <div class="form-field"><label>Nome</label><input id="pfName"></div>
-      <div class="form-field"><label>Categoria</label>
-        <select id="pfCategory" style="padding:9px 10px;border-radius:8px;border:1px solid var(--line);background:var(--card);color:var(--ink);font-family:inherit;font-size:13.5px;">
-          <option value="amigurumis">Amigurumis</option>
-          <option value="chaveiros">Chaveiros</option>
-          <option value="bonecas">Bonecas</option>
-          <option value="decoracao">Decoração</option>
-        </select>
+  <div class="modal-card pfm-modal" role="dialog" aria-labelledby="prodFormTitle">
+    <header class="pfm-head">
+      <div>
+        <h3 id="prodFormTitle">Novo produto</h3>
+        <p>Preencha em quatro passos rápidos: fotos, informações, exibição e opções.</p>
       </div>
-      <div class="form-field"><label>Preço (R$)</label><input id="pfPrice" type="number" step="0.01"></div>
-      <div class="form-field"><label>Preço antigo (opcional)</label><input id="pfOldPrice" type="number" step="0.01"></div>
-      <div class="form-field"><label>Selo (opcional)</label>
-        <select id="pfBadge" style="padding:9px 10px;border-radius:8px;border:1px solid var(--line);background:var(--card);color:var(--ink);font-family:inherit;font-size:13.5px;">
-          <option value="">Nenhum</option>
-          <option value="new">Novo</option>
-          <option value="discount">Desconto</option>
-        </select>
-      </div>
-      <div class="form-field"><label>Ícone (usado se não houver foto)</label>
-        <select id="pfIcon" style="padding:9px 10px;border-radius:8px;border:1px solid var(--line);background:var(--card);color:var(--ink);font-family:inherit;font-size:13.5px;"></select>
-      </div>
-      <div class="form-field"><label>Disponibilidade</label>
-        <select id="pfAvailable" style="padding:9px 10px;border-radius:8px;border:1px solid var(--line);background:var(--card);color:var(--ink);font-family:inherit;font-size:13.5px;">
-          <option value="1">Disponível</option>
-          <option value="0">Esgotado</option>
-        </select>
-      </div>
+      <button class="modal-close" id="prodFormClose" aria-label="Fechar"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg></button>
+    </header>
+    <div class="pfm-scroll">
+
+      <section class="pfm-sec">
+        <h4 class="pfm-sec-h"><em>1</em>Fotos</h4>
+        <div class="pfm-photo-block">
+          <div class="pfm-sub">Foto principal <small>opcional</small></div>
+          <div class="pfm-cover-row">
+            <div id="pfPhotoPreviewWrap" class="pfm-cover"></div>
+            <label class="pfm-drop" for="pfPhotoFile">
+              <span class="pfm-drop-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="16" rx="3"/><circle cx="9" cy="10" r="1.8"/><path d="m21 16-5-5-8 8"/></svg></span>
+              <span class="pfm-drop-t"><b>Escolher foto principal</b><small>JPG, PNG ou WEBP. Você ajusta o enquadramento (quadrado) na próxima tela.</small></span>
+              <input type="file" id="pfPhotoFile" accept="image/*">
+            </label>
+          </div>
+        </div>
+        <div class="pfm-photo-block">
+          <div class="pfm-sub">Galeria <small>até 5 fotos adicionais</small><span class="pfm-count" id="pfGalCount">0/5</span></div>
+          <label class="pfm-drop pfm-drop-wide" for="pfGalleryFile">
+            <span class="pfm-drop-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg></span>
+            <span class="pfm-drop-t"><b>Adicionar fotos à galeria</b><small>Toque para abrir a galeria, Arquivos ou Google Fotos. Pode escolher várias de uma vez.</small></span>
+            <input type="file" id="pfGalleryFile" accept="image/*" multiple>
+          </label>
+          <div class="gal-prev" id="pfGalleryPreview"></div>
+        </div>
+      </section>
+
+      <section class="pfm-sec">
+        <h4 class="pfm-sec-h"><em>2</em>Informações</h4>
+        <div class="pfm-grid">
+          <div class="form-field pfm-span"><label for="pfName">Nome</label><input id="pfName" placeholder="Ex.: Baleia Amigurumi"></div>
+          <div class="form-field"><label for="pfCategory">Categoria</label>
+            <select id="pfCategory">
+              <option value="amigurumis">Amigurumis</option>
+              <option value="chaveiros">Chaveiros</option>
+              <option value="bonecas">Bonecas</option>
+              <option value="decoracao">Decoração</option>
+            </select>
+          </div>
+          <div class="form-field"><label for="pfPrice">Preço (R$)</label><input id="pfPrice" type="number" step="0.01" inputmode="decimal" placeholder="0,00"></div>
+          <div class="form-field pfm-span"><label for="pfOldPrice">Preço antigo <small>opcional, aparece riscado</small></label><input id="pfOldPrice" type="number" step="0.01" inputmode="decimal" placeholder="0,00"></div>
+          <div class="form-field pfm-span"><label for="pfDesc">Descrição</label><textarea id="pfDesc" rows="3" placeholder="Conte sobre materiais, tamanho e cuidados."></textarea></div>
+        </div>
+      </section>
+
+      <section class="pfm-sec">
+        <h4 class="pfm-sec-h"><em>3</em>Exibição</h4>
+        <div class="pfm-grid">
+          <div class="form-field"><label for="pfAvailable">Disponibilidade</label>
+            <select id="pfAvailable"><option value="1">Disponível</option><option value="0">Esgotado</option></select>
+          </div>
+          <div class="form-field"><label for="pfBadge">Selo <small>opcional</small></label>
+            <select id="pfBadge"><option value="">Nenhum</option><option value="new">Novo</option><option value="discount">Desconto</option></select>
+          </div>
+          <div class="form-field pfm-span"><label for="pfIcon">Ícone <small>usado se não houver foto</small></label>
+            <select id="pfIcon"></select>
+          </div>
+        </div>
+      </section>
+
+      <section class="pfm-sec">
+        <h4 class="pfm-sec-h"><em>4</em>Opções do cliente</h4>
+        <div class="pfm-grid">
+          <div class="form-field pfm-span"><label for="pfColors">Cores <small>códigos hex separados por vírgula</small></label>
+            <input id="pfColors" placeholder="#3E7EA6, #B85C55, #E8B4C0">
+            <div class="pfm-swatches" id="pfColorsPrev"></div>
+          </div>
+          <div class="form-field"><label for="pfSizes">Tamanhos</label><input id="pfSizes" placeholder="P, M, G"></div>
+          <div class="form-field"><label for="pfLines">Linhas</label><input id="pfLines" placeholder="Premium, Colorida"></div>
+          <div class="form-field pfm-span"><label for="pfModels">Modelos / estilos</label><input id="pfModels" placeholder="Básico, Com chaveiro"></div>
+        </div>
+        <p class="pfm-note">Separe os itens com vírgula. Deixe em branco se o produto não tiver essa opção.</p>
+      </section>
     </div>
-    <div class="form-field"><label>Descrição</label><textarea id="pfDesc"></textarea></div>
-    <div class="form-field"><label>Foto do produto (opcional)</label>
-      <input type="file" id="pfPhotoFile" accept="image/*">
-      <div id="pfPhotoPreviewWrap" style="margin-top:6px;"></div>
-    </div>
-    <div class="form-field"><label>Fotos adicionais da galeria (até 5)</label>
-      <input type="file" id="pfGalleryFile" accept="image/*" multiple>
-      <div class="gal-prev" id="pfGalleryPreview"></div>
-    </div>
-    <div class="form-field"><label>Cores (hex separados por vírgula)</label><input id="pfColors" placeholder="#3E7EA6, #B85C55, #E8B4C0"></div>
-    <div class="form-field"><label>Tamanhos (separados por vírgula)</label><input id="pfSizes" placeholder="P, M, G"></div>
-    <div class="form-field"><label>Modelos / estilos (separados por vírgula)</label><input id="pfModels" placeholder="Básico, Com chaveiro"></div>
-    <div class="form-field"><label>Linhas (separadas por vírgula)</label><input id="pfLines" placeholder="Premium, Colorida"></div>
-    <button class="btn btn-primary btn-full" id="pfSave">Salvar produto</button>
-    <p style="font-size:11px;color:var(--ink-soft);margin-top:10px;">As alterações são sincronizadas com o servidor e ficam visíveis para todos os visitantes.</p>
+    <footer class="pfm-foot">
+      <button class="btn btn-primary btn-full" id="pfSave">Salvar produto</button>
+      <p>As alterações são sincronizadas com o servidor e ficam visíveis para todos os visitantes.</p>
+    </footer>
   </div>
 </div>
 
@@ -2326,6 +2389,21 @@ html.tour-on,html.tour-on *{scroll-behavior:auto!important}
 </div>
 
 <div class="toast" id="toast"></div>
+<div class="tts-bar" id="ttsBar" role="region" aria-label="Leitor de áudio" hidden>
+  <button type="button" class="tts-b tts-play" id="ttsPlay" aria-label="Ler esta página" title="Ler esta página">
+    <svg class="i-play" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg>
+    <svg class="i-pause" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M7 5h4v14H7zM13 5h4v14h-4z"/></svg>
+  </button>
+  <button type="button" class="tts-b" id="ttsStop" aria-label="Parar leitura" title="Parar leitura">
+    <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><rect x="6" y="6" width="12" height="12" rx="2"/></svg>
+  </button>
+  <span class="tts-status" id="ttsStatus" aria-live="polite">Pronto para ler</span>
+  <button type="button" class="tts-b tts-rate" id="ttsRate" aria-label="Velocidade da voz" title="Velocidade da voz">1×</button>
+  <button type="button" class="tts-b" id="ttsClose" aria-label="Fechar leitor" title="Fechar leitor">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+  </button>
+</div>
+
 
 <script src="https://www.gstatic.com/firebasejs/10.13.2/firebase-app-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.13.2/firebase-auth-compat.js"></script>
@@ -3295,10 +3373,8 @@ html.tour-on,html.tour-on *{scroll-behavior:auto!important}
       if(p && document.querySelector('#darkPalette .sp-opt[data-mode="'+m+'"][data-pal="'+p+'"]')) PAL[m] = p;
       document.documentElement.setAttribute(m==='dark' ? 'data-dark' : 'data-light', PAL[m]);
     });
-    var saved = null;
-    try{ saved = localStorage.getItem('lesatelie_theme'); }catch(e){}
-    if(!saved){ saved = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light'; }
-    applyTheme(saved);
+    /* O site sempre abre em modo claro (a escolha do modo escuro vale só durante a visita). */
+    applyTheme('light');
   }
   /* "Modo claro" e "Modo escuro": escolher um aplica o modo e mostra só as cores dele; tocar de novo no modo atual recolhe/abre as cores */
   ['themeLight','themeDark'].forEach(function(id){
@@ -3325,7 +3401,7 @@ html.tour-on,html.tour-on *{scroll-behavior:auto!important}
   document.getElementById('sideMenuClose').addEventListener('click', closeSideMenu);
   document.getElementById('sideMenuOverlay').addEventListener('click', closeSideMenu);
   document.getElementById('sideMenu').addEventListener('click', function(e){
-    if(e.target.closest('.side-menu-item:not(#themeBtn)')) closeSideMenu();
+    if(e.target.closest('.side-menu-item:not(#themeBtn):not(#settingsBtn)')) closeSideMenu();
   });
 
   // Resizes/compresses an uploaded image client-side before storing it, so a handful
@@ -4032,6 +4108,7 @@ html.tour-on,html.tour-on *{scroll-behavior:auto!important}
   }
 
   function renderAll(){
+    try{ window.__lesProducts = state.products; window.__lesPacks = getPackagingOptions; window.__lesVer = (window.__lesVer||0)+1; }catch(e){}
     renderOffers();
     renderFilters();
     renderProducts();
@@ -4317,6 +4394,7 @@ html.tour-on,html.tour-on *{scroll-behavior:auto!important}
   }
 
   function renderCart(){
+    try{ window.__lesCart = state.cart; window.__lesVer = (window.__lesVer||0)+1; }catch(e){}
     var wrap = document.getElementById('cartItems');
     var summary = document.getElementById('cartSummary');
     wrap.innerHTML = '';
@@ -6696,8 +6774,10 @@ html.tour-on,html.tour-on *{scroll-behavior:auto!important}
       document.getElementById('pfAvailable').value = '1';
       previewWrap.innerHTML = '';
     }
+    document.getElementById('pfColors').dispatchEvent(new Event('input'));
     renderGalleryPreview();
     document.getElementById('prodFormOverlay').classList.remove('hide');
+    var pfs = document.querySelector('#prodFormOverlay .pfm-scroll'); if(pfs) pfs.scrollTop = 0;
   }
 
   document.getElementById('pfPhotoFile').addEventListener('change', function(e){
@@ -6729,8 +6809,9 @@ html.tour-on,html.tour-on *{scroll-behavior:auto!important}
 
   function renderGalleryPreview(){
     var wrap = document.getElementById('pfGalleryPreview');
+    var gc = document.getElementById('pfGalCount'); if(gc) gc.textContent = pendingGallery.length+'/5';
     wrap.innerHTML = pendingGallery.map(function(src, i){
-      return '<div class="gal-item"><img src="'+src+'" alt=""><button type="button" data-gal-rm="'+i+'" aria-label="Remover foto">×</button></div>';
+      return '<div class="gal-item"><img src="'+src+'" alt=""><button type="button" data-gal-rm="'+i+'" aria-label="Remover foto"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg></button></div>';
     }).join('');
   }
   document.getElementById('pfGalleryPreview').addEventListener('click', function(e){
@@ -7817,6 +7898,93 @@ html.tour-on,html.tour-on *{scroll-behavior:auto!important}
   .oc-card{padding:14px;} .oc-lbl{font-size:10px;}
 }
 </style>
+<style id="depthCss">
+/* ===== Profundidade suave: banners, foto do Sobre nós e textos ===== */
+:root{
+  --depth-1:0 1px 2px rgba(35,26,23,.08), 0 8px 18px rgba(35,26,23,.10), 0 22px 44px -8px rgba(35,26,23,.16);
+  --depth-2:0 1px 2px rgba(35,26,23,.07), 0 6px 14px rgba(35,26,23,.09), 0 16px 32px -8px rgba(35,26,23,.13);
+}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){--depth-1:0 2px 4px rgba(0,0,0,.30), 0 12px 26px rgba(0,0,0,.32), 0 28px 54px -8px rgba(0,0,0,.42); --depth-2:0 2px 4px rgba(0,0,0,.28), 0 10px 20px rgba(0,0,0,.30), 0 20px 40px -8px rgba(0,0,0,.38);}}
+:root[data-theme="dark"]{--depth-1:0 2px 4px rgba(0,0,0,.30), 0 12px 26px rgba(0,0,0,.32), 0 28px 54px -8px rgba(0,0,0,.42); --depth-2:0 2px 4px rgba(0,0,0,.28), 0 10px 20px rgba(0,0,0,.30), 0 20px 40px -8px rgba(0,0,0,.38);}
+
+/* sombra em camadas (mais natural que uma sombra única) */
+.hero-banner-media{box-shadow:var(--depth-1);}
+.products-banner-media{box-shadow:var(--depth-2);}
+.about-art{position:relative; box-shadow:var(--depth-1);}
+
+/* vinheta interna bem leve: escurece as bordas e "assenta" a imagem no card */
+.hero-banner-media::before,
+.products-banner-media::before,
+.about-art::after{
+  content:""; position:absolute; inset:0; z-index:1; pointer-events:none; border-radius:inherit;
+  box-shadow:inset 0 0 70px rgba(35,26,23,.14), inset 0 -34px 54px -28px rgba(35,26,23,.18), inset 0 1px 0 rgba(255,255,255,.14);
+}
+.about-art::after{z-index:2;}
+
+/* textos sobre os banners: duas camadas (halo suave + contorno de contraste) */
+.hero-banner-media.has-photo .hero-banner-overlay,
+.products-banner-media.has-photo .products-banner-overlay{
+  text-shadow:0 1px 2px rgba(35,26,23,.34), 0 4px 18px rgba(35,26,23,.34);
+}
+.hero-banner-overlay h1,
+.products-banner-overlay h2{letter-spacing:-.005em;}
+
+/* textos do Sobre nós: sombra só no título e na assinatura; parágrafos ficam limpos para leitura */
+.about-text h2{text-shadow:0 1px 1px rgba(35,26,23,.08), 0 6px 16px rgba(35,26,23,.10);}
+.about-text .signoff{text-shadow:0 1px 8px color-mix(in srgb, var(--rose) 22%, transparent);}
+:root[data-theme="dark"] .about-text h2{text-shadow:0 2px 10px rgba(0,0,0,.45);}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]) .about-text h2{text-shadow:0 2px 10px rgba(0,0,0,.45);}}
+
+@media (max-width:760px){
+  .hero-banner-media,.about-art{box-shadow:var(--depth-2);}
+}
+</style>
+<style id="langAudioCss">
+.side-menu{overflow-y:auto; overscroll-behavior:contain;}
+#settingsBtn{margin-top:auto;}
+#adminToggle{margin-top:0 !important;}
+#settingsBtn .set-chev{width:16px; height:16px; margin-left:auto; color:var(--ink-soft); transition:transform .25s;}
+#settingsBtn[aria-expanded="true"] .set-chev{transform:rotate(180deg);}
+.settings-panel{display:grid; grid-template-rows:0fr; transition:grid-template-rows .28s ease;}
+.settings-panel.open{grid-template-rows:1fr;}
+.set-inner{overflow:hidden; min-height:0; display:flex; flex-direction:column; gap:14px; padding:0 4px;}
+.settings-panel.open .set-inner{padding:6px 4px 12px;}
+.set-group{display:flex; flex-direction:column; gap:8px;}
+.set-label{font-size:10.5px; letter-spacing:.09em; text-transform:uppercase; color:var(--ink-soft); font-weight:700; padding-left:2px;}
+.lang-cards{display:grid; grid-template-columns:repeat(3,1fr); gap:8px;}
+.lang-cards button{position:relative; display:flex; flex-direction:column; align-items:center; gap:2px; padding:10px 4px 9px; border:1px solid var(--line); border-radius:14px; background:var(--card); color:var(--ink); cursor:pointer; transition:border-color .15s, background .15s, transform .15s, box-shadow .15s;}
+.lang-cards button b{font:700 17px var(--font-display); letter-spacing:.04em; line-height:1.1;}
+.lang-cards button span{font-size:10.5px; color:var(--ink-soft); line-height:1.2;}
+.lang-cards button i{position:absolute; top:6px; right:6px; width:14px; height:14px; border-radius:50%; border:1.5px solid var(--line); box-sizing:border-box;}
+.lang-cards button:hover{border-color:var(--rose); transform:translateY(-1px);}
+.lang-cards button[aria-pressed="true"]{border-color:var(--rose-dark); background:var(--rose-pale); box-shadow:0 4px 12px -6px var(--rose-dark);}
+.lang-cards button[aria-pressed="true"] b{color:var(--rose-dark);}
+.lang-cards button[aria-pressed="true"] i{background:var(--rose-dark) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='white' stroke-width='4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpolyline points='5 12 10 17 19 7'/%3E%3C/svg%3E") center/9px no-repeat; border-color:var(--rose-dark);}
+.set-row{display:flex; align-items:center; gap:10px; padding:10px 10px; border:1px solid var(--line); border-radius:14px; background:var(--card);}
+.set-ic{flex:none; width:34px; height:34px; border-radius:10px; background:var(--rose-pale); color:var(--rose-dark); display:flex; align-items:center; justify-content:center;}
+.set-ic svg{width:18px; height:18px;}
+.set-txt{flex:1; min-width:0; display:flex; flex-direction:column; gap:1px;}
+.set-txt b{font-size:13px; color:var(--ink);} .set-txt small{font-size:11px; color:var(--ink-soft); line-height:1.3;}
+.set-switch{flex:none; position:relative; width:42px; height:24px; border-radius:999px; border:0; background:color-mix(in srgb, var(--ink-soft) 28%, transparent); cursor:pointer; transition:background .2s; padding:0;}
+.set-switch i{position:absolute; top:3px; left:3px; width:18px; height:18px; border-radius:50%; background:#fff; box-shadow:0 1px 3px rgba(0,0,0,.25); transition:transform .2s;}
+.set-switch[aria-checked="true"]{background:var(--rose-dark);}
+.set-switch[aria-checked="true"] i{transform:translateX(18px);}
+@media (prefers-reduced-motion:reduce){.settings-panel,.set-switch,.set-switch i,#settingsBtn .set-chev{transition:none;}}
+
+.tts-bar{position:fixed; left:50%; bottom:max(16px, env(safe-area-inset-bottom)); transform:translateX(-50%); z-index:140; display:flex; align-items:center; gap:6px; padding:6px 8px 6px 6px; max-width:calc(100vw - 24px); background:var(--panel); border:1px solid var(--line); border-radius:999px; box-shadow:0 10px 30px rgba(35,26,23,.22);}
+.tts-bar[hidden]{display:none;}
+.tts-b{flex:none; min-width:38px; height:38px; padding:0 8px; border-radius:999px; border:0; background:transparent; color:var(--ink); display:flex; align-items:center; justify-content:center; cursor:pointer; font:700 12.5px var(--font-body);}
+.tts-b svg{width:17px; height:17px;} .tts-b:hover{background:var(--rose-pale);}
+.tts-play{background:var(--rose-dark); color:#fff; width:42px; height:42px;} .tts-play:hover{background:var(--rose);}
+.tts-play .i-pause{display:none;} .tts-bar.playing .tts-play .i-play{display:none;} .tts-bar.playing .tts-play .i-pause{display:block;}
+.tts-status{font-size:12.5px; color:var(--ink-soft); padding:0 6px; white-space:nowrap; min-width:84px;}
+@media (max-width:420px){.tts-status{min-width:0; max-width:92px; overflow:hidden; text-overflow:ellipsis;}}
+.tts-now{outline:2px solid var(--rose); outline-offset:4px; border-radius:6px; background:color-mix(in srgb, var(--rose) 10%, transparent); transition:background .2s;}
+body.tts-on :focus-visible{outline:3px solid var(--rose-dark); outline-offset:2px;}
+@media (prefers-reduced-motion:reduce){.tts-now{transition:none;}}
+</style>
+
+
 
 <script>
 (function(){
@@ -8294,6 +8462,617 @@ html.tour-on,html.tour-on *{scroll-behavior:auto!important}
       }
       escondida = agora;
     }).observe(page, {attributes:true, attributeFilter:['class']});
+  });
+})();
+</script>
+
+<script id="langAudioJs">
+(function(){
+'use strict';
+var DICT = {"Acessibilidade":["Accessibility","Accesibilidad"], "Configurações": ["Settings", "Configuración"], "Lê a página em voz alta": ["Reads the page aloud", "Lee la página en voz alta"], "Leitor de áudio ativado": ["Audio reader on", "Lector de audio activado"], "Sem voz disponível neste aparelho": ["No voice available on this device", "Sin voz disponible en este dispositivo"], "“Nós o amamos a ele porque ele nos amou primeiro.”": ["“We love because he first loved us.”", "“Nosotros le amamos a él, porque él nos amó primero.”"], "“Tudo fez formoso em seu tempo.”": ["“He has made everything beautiful in its time.”", "“Todo lo hizo hermoso en su tiempo.”"], "1 João 4:19": ["1 John 4:19", "1 Juan 4:19"], "Eclesiastes 3:11": ["Ecclesiastes 3:11", "Eclesiastés 3:11"], "Um versículo de amor": ["A verse about love", "Un versículo de amor"], "Um versículo de crescimento": ["A verse about growth", "Un versículo de crecimiento"], "Coração: abrir um versículo de amor": ["Heart: open a verse about love", "Corazón: abrir un versículo de amor"], "Novelo: abrir um versículo de crescimento": ["Yarn ball: open a verse about growth", "Ovillo: abrir un versículo de crecimiento"], "Português": ["Português", "Português"], "Início": ["Home", "Inicio"], "Sobre nós": ["About us", "Sobre nosotros"], "Produtos": ["Products", "Productos"], "Contatos": ["Contact", "Contacto"], "Menu": ["Menu", "Menú"], "Abrir menu": ["Open menu", "Abrir menú"], "Minha conta": ["My account", "Mi cuenta"], "Minha Conta": ["My account", "Mi cuenta"], "Meus pedidos": ["My orders", "Mis pedidos"], "Meus favoritos": ["My favorites", "Mis favoritos"], "Modo claro": ["Light mode", "Modo claro"], "Modo escuro": ["Dark mode", "Modo oscuro"], "Modo de cor": ["Color mode", "Modo de color"], "Escolher tema": ["Choose theme", "Elegir tema"], "Cores do modo claro": ["Light mode colors", "Colores del modo claro"], "Cores do modo escuro": ["Dark mode colors", "Colores del modo oscuro"], "Rosé": ["Rosé", "Rosé"], "Terracota": ["Terracotta", "Terracota"], "Sálvia": ["Sage", "Salvia"], "Lavanda": ["Lavender", "Lavanda"], "Grafite": ["Graphite", "Grafito"], "Azul noite": ["Midnight blue", "Azul noche"], "Ameixa": ["Plum", "Ciruela"], "Café": ["Coffee", "Café"], "Instalar app": ["Install app", "Instalar app"], "Área do administrador": ["Admin area", "Área del administrador"], "Acesso do administrador": ["Admin access", "Acceso del administrador"], "Admin": ["Admin", "Admin"], "Idioma": ["Language", "Idioma"], "Ouvir o site em voz alta": ["Listen to the site aloud", "Escuchar el sitio en voz alta"], "Leitor de áudio": ["Audio reader", "Lector de audio"], "Ler esta página": ["Read this page", "Leer esta página"], "Pausar leitura": ["Pause reading", "Pausar lectura"], "Parar leitura": ["Stop reading", "Detener lectura"], "Velocidade da voz": ["Voice speed", "Velocidad de la voz"], "Fechar leitor": ["Close reader", "Cerrar lector"], "Seu navegador não oferece leitura em voz alta.": ["Your browser does not support reading aloud.", "Tu navegador no ofrece lectura en voz alta."], "Lendo…": ["Reading…", "Leyendo…"], "Pronto para ler": ["Ready to read", "Listo para leer"], "Em pausa": ["Paused", "En pausa"], "Pesquisar produtos": ["Search products", "Buscar productos"], "O que você procura?": ["What are you looking for?", "¿Qué buscas?"], "Fechar pesquisa": ["Close search", "Cerrar búsqueda"], "Digite o nome de um produto, uma categoria ou uma cor.": ["Type a product name, a category or a color.", "Escribe el nombre de un producto, una categoría o un color."], "· Indisponível": ["· Unavailable", "· No disponible"], " · Indisponível": ["· Unavailable", "· No disponible"], "Carrinho": ["Cart", "Carrito"], "Seu carrinho": ["Your cart", "Tu carrito"], "Fechar": ["Close", "Cerrar"], "Voltar": ["Back", "Volver"], "Envio para todo o Brasil": ["Shipping across Brazil", "Envíos a todo Brasil"], "Pix, cartão e boleto": ["Pix, card and bank slip", "Pix, tarjeta y boleto"], "Feito à mão, com carinho": ["Handmade with love", "Hecho a mano, con cariño"], "Feito à mão,": ["Handmade,", "Hecho a mano,"], "pensado para durar.": ["made to last.", "pensado para durar."], "Amigurumis feitos à mão, com carinho em cada ponto.": ["Handmade amigurumis, with love in every stitch.", "Amigurumis hechos a mano, con cariño en cada punto."], "Amigurumis e peças de crochê que levam mais do que beleza: levam afeto.": ["Amigurumis and crochet pieces that carry more than beauty: they carry affection.", "Amigurumis y piezas de crochet que llevan más que belleza: llevan afecto."], "CROCHÊ & AMIGURUMI": ["CROCHET & AMIGURUMI", "CROCHET Y AMIGURUMI"], "Cada peça, um afeto.": ["Every piece, an act of affection.", "Cada pieza, un gesto de cariño."], "Cada peça é única, feita à mão e cheia de significado.": ["Every piece is unique, handmade and full of meaning.", "Cada pieza es única, hecha a mano y llena de significado."], "Produtos em destaque": ["Featured products", "Productos destacados"], "Nossos Produtos": ["Our products", "Nuestros productos"], "Ver produtos →": ["View products →", "Ver productos →"], "Ver todos →": ["View all →", "Ver todos →"], "Quer uma peça só sua?": ["Want a piece just for you?", "¿Quieres una pieza solo tuya?"], "Pedir encomenda": ["Request a custom order", "Pedir encargo"], "Encomenda personalizada": ["Custom order", "Encargo personalizado"], "Toque para ver o produto ›": ["Tap to view the product ›", "Toca para ver el producto ›"], "Tudo": ["All", "Todo"], "Todos": ["All", "Todos"], "Decor": ["Decor", "Decoración"], "Amigurumis": ["Amigurumis", "Amigurumis"], "Chaveiros": ["Keychains", "Llaveros"], "Bonecas": ["Dolls", "Muñecas"], "Decoração": ["Decor", "Decoración"], "Novo": ["New", "Nuevo"], "Esgotado": ["Sold out", "Agotado"], "Disponível": ["Available", "Disponible"], "Indisponível": ["Unavailable", "No disponible"], "Adicionar ao carrinho": ["Add to cart", "Añadir al carrito"], "Adicionar fotos": ["Add photos", "Añadir fotos"], "Tamanho": ["Size", "Tamaño"], "Cor": ["Color", "Color"], "Modelo": ["Model", "Modelo"], "Linha": ["Yarn", "Hilo"], "Embalagem": ["Packaging", "Embalaje"], "Quantidade": ["Quantity", "Cantidad"], "Descrição": ["Description", "Descripción"], "Mais que produtos, são histórias": ["More than products, they are stories", "Más que productos, son historias"], "O Lesateliê nasceu de um sonho simples: transformar fios em sorrisos. Cada peça é criada à mão, com cuidado, paciência e muito amor, para levar um pouco mais de aconchego para o seu dia.": ["Lesateliê was born from a simple dream: turning yarn into smiles. Every piece is made by hand, with care, patience and lots of love, to bring a little more warmth to your day.", "Lesateliê nació de un sueño simple: convertir hilos en sonrisas. Cada pieza se crea a mano, con cuidado, paciencia y mucho amor, para llevar un poco más de calidez a tu día."], "Acreditamos no poder dos detalhes, no valor do artesanal e na beleza do que é feito com o coração. Por isso, cada amigurumi é único, pensado para ser mais do que um produto: é um carinho em forma de presente.": ["We believe in the power of details, in the value of handmade work and in the beauty of what is made with heart. That is why every amigurumi is unique, designed to be more than a product: it is affection in the form of a gift.", "Creemos en el poder de los detalles, en el valor de lo artesanal y en la belleza de lo que se hace con el corazón. Por eso, cada amigurumi es único, pensado para ser más que un producto: es un cariño en forma de regalo."], "Seja bem-vindo(a) ao nosso ateliê. Aqui, cada ponto tem um propósito.": ["Welcome to our studio. Here, every stitch has a purpose.", "Te damos la bienvenida a nuestro taller. Aquí, cada punto tiene un propósito."], "Feito com": ["Made with", "Hecho con"], "em forma de crochê.": ["in the form of crochet.", "en forma de crochet."], "Fale conosco": ["Contact us", "Habla con nosotros"], "Envie uma mensagem": ["Send a message", "Envía un mensaje"], "Conta pra gente quem você é e como podemos ajudar. Respondemos com carinho!": ["Tell us who you are and how we can help. We'll reply with care!", "Cuéntanos quién eres y cómo podemos ayudarte. ¡Te responderemos con cariño!"], "Preencha os campos e escolha como prefere enviar: pelo WhatsApp ou por e-mail.": ["Fill in the fields and choose how to send: via WhatsApp or by email.", "Rellena los campos y elige cómo enviar: por WhatsApp o por correo."], "Escolha o canal que for mais fácil para você.": ["Choose the channel that is easiest for you.", "Elige el canal que te resulte más fácil."], "Seu nome *": ["Your name *", "Tu nombre *"], "Nome *": ["Name *", "Nombre *"], "Nome": ["Name", "Nombre"], "Telefone (WhatsApp) *": ["Phone (WhatsApp) *", "Teléfono (WhatsApp) *"], "Telefone": ["Phone", "Teléfono"], "E-mail": ["Email", "Correo electrónico"], "E-mail ou telefone": ["Email or phone", "Correo o teléfono"], "Assunto": ["Subject", "Asunto"], "Mensagem *": ["Message *", "Mensaje *"], "Dúvida sobre produto": ["Product question", "Duda sobre un producto"], "Outro assunto": ["Other subject", "Otro asunto"], "Parcerias": ["Partnerships", "Alianzas"], "Atendimento": ["Support", "Atención"], "Enviar pelo WhatsApp": ["Send via WhatsApp", "Enviar por WhatsApp"], "Enviar por e-mail": ["Send by email", "Enviar por correo"], "Ao enviar, abriremos o WhatsApp ou o seu aplicativo de e-mail já com a mensagem pronta.": ["When you send, we'll open WhatsApp or your email app with the message ready.", "Al enviar, abriremos WhatsApp o tu aplicación de correo con el mensaje listo."], "Fotos de referência": ["Reference photos", "Fotos de referencia"], "Envie imagens do que você imaginou. Elas ajudam a gente a entender a peça e a calcular o valor com mais precisão.": ["Send images of what you imagined. They help us understand the piece and calculate the price more accurately.", "Envía imágenes de lo que imaginaste. Nos ayudan a entender la pieza y a calcular el precio con más precisión."], "Toque para abrir a galeria ou os Arquivos/Google Fotos · até 5 imagens": ["Tap to open your gallery or Files/Google Photos · up to 5 images", "Toca para abrir la galería o Archivos/Google Fotos · hasta 5 imágenes"], "📷 Tirar foto agora": ["📷 Take a photo now", "📷 Tomar foto ahora"], "Outras formas de contato": ["Other ways to reach us", "Otras formas de contacto"], "Horário de atendimento": ["Business hours", "Horario de atención"], "Segunda a sexta": ["Monday to Friday", "Lunes a viernes"], "Segunda a sexta, 8h às 18h": ["Monday to Friday, 8am to 6pm", "Lunes a viernes, de 8h a 18h"], "8h às 18h": ["8am to 6pm", "8h a 18h"], "Fazemos encomendas personalizadas. Conte o que você imagina pela aba": ["We make custom orders. Tell us what you imagine in the", "Hacemos encargos personalizados. Cuéntanos lo que imaginas en la pestaña"], ", envie fotos de referência e a gente te responde com valor e prazo.": [", send reference photos and we'll reply with a price and timeline.", ", envía fotos de referencia y te responderemos con precio y plazo."], "opcional": ["optional", "opcional"], "ou": ["or", "o"], "Links rápidos": ["Quick links", "Enlaces rápidos"], "Siga-nos": ["Follow us", "Síguenos"], "Siga o ateliê": ["Follow the studio", "Sigue al taller"], "Receba novidades": ["Get updates", "Recibe novedades"], "Cadastre seu e-mail e fique por dentro de lançamentos, promoções e muito mais!": ["Sign up with your email and stay up to date on launches, promotions and more!", "¡Regístrate con tu correo y entérate de lanzamientos, promociones y mucho más!"], "Inscrever-se": ["Subscribe", "Suscribirse"], "Informações": ["Information", "Información"], "Entrega e Prazos": ["Delivery and Timelines", "Entrega y plazos"], "Trocas e Devoluções": ["Exchanges and Returns", "Cambios y devoluciones"], "Política de Privacidade": ["Privacy Policy", "Política de privacidad"], "Termos de Uso": ["Terms of Use", "Términos de uso"], "Lesateliê. Todos os direitos reservados.": ["Lesateliê. All rights reserved.", "Lesateliê. Todos los derechos reservados."], "no Brasil": ["in Brazil", "en Brasil"], "Usamos seu nome, telefone, e-mail e endereço apenas para processar pedidos, entregar e entrar em contato sobre a sua compra.": ["We use your name, phone, email and address only to process orders, deliver and contact you about your purchase.", "Usamos tu nombre, teléfono, correo y dirección solo para procesar pedidos, entregar y contactarte sobre tu compra."], "Não vendemos nem compartilhamos seus dados com terceiros para publicidade. Os dados ficam guardados em serviços seguros do Google (Firebase).": ["We do not sell or share your data with third parties for advertising. Data is stored in secure Google services (Firebase).", "No vendemos ni compartimos tus datos con terceros para publicidad. Los datos se guardan en servicios seguros de Google (Firebase)."], "Para consultar, corrigir ou excluir seus dados, escreva para lesa.atelie@gmail.com.": ["To view, correct or delete your data, write to lesa.atelie@gmail.com.", "Para consultar, corregir o eliminar tus datos, escribe a lesa.atelie@gmail.com."], "Ao finalizar um pedido, você confirma que os dados informados (endereço, contato, cores e modelo) estão corretos.": ["By placing an order, you confirm that the information provided (address, contact, colors and model) is correct.", "Al finalizar un pedido, confirmas que los datos informados (dirección, contacto, colores y modelo) son correctos."], "Se a peça chegar com defeito ou diferente do combinado, fale com a gente pelo WhatsApp em até 7 dias após o recebimento.": ["If the piece arrives defective or different from what was agreed, contact us on WhatsApp within 7 days of receipt.", "Si la pieza llega con defecto o diferente de lo acordado, escríbenos por WhatsApp dentro de los 7 días posteriores a la recepción."], "Peças personalizadas feitas sob encomenda podem ter condições específicas, que combinamos com você antes de produzir.": ["Custom-made pieces may have specific conditions, which we agree on with you before production.", "Las piezas personalizadas hechas por encargo pueden tener condiciones específicas, que acordamos contigo antes de producir."], "Como cada peça é feita à mão, o prazo de produção varia conforme o modelo. Informamos o prazo estimado no atendimento após o pedido.": ["Since each piece is handmade, production time varies by model. We give you the estimated time after your order.", "Como cada pieza está hecha a mano, el plazo de producción varía según el modelo. Te informamos el plazo estimado tras el pedido."], "Entrar": ["Sign in", "Entrar"], "Criar conta": ["Create account", "Crear cuenta"], "Sair da conta": ["Sign out", "Cerrar sesión"], "Continuar com Google": ["Continue with Google", "Continuar con Google"], "Senha": ["Password", "Contraseña"], "Complete seu cadastro": ["Complete your profile", "Completa tu registro"], "Concluir cadastro": ["Finish sign-up", "Terminar registro"], "Precisamos destes dados para entregar seus pedidos.": ["We need this information to deliver your orders.", "Necesitamos estos datos para entregar tus pedidos."], "Dados e endereço": ["Details and address", "Datos y dirección"], "Notificações sobre meus pedidos": ["Notifications about my orders", "Notificaciones sobre mis pedidos"], "Avisos quando o status de um pedido mudar (com o site aberto no aparelho).": ["Alerts when an order's status changes (with the site open on your device).", "Avisos cuando cambie el estado de un pedido (con el sitio abierto en el dispositivo)."], "CEP": ["ZIP code", "Código postal"], "CEP *": ["ZIP code *", "Código postal *"], "Rua": ["Street", "Calle"], "Número": ["Number", "Número"], "Complemento": ["Address line 2", "Complemento"], "Bairro": ["Neighborhood", "Barrio"], "Cidade": ["City", "Ciudad"], "Estado": ["State", "Estado"], "📍 Usar minha localização": ["📍 Use my location", "📍 Usar mi ubicación"], "Salvar alterações": ["Save changes", "Guardar cambios"], "Descartar": ["Discard", "Descartar"], "Você tem alterações não salvas.": ["You have unsaved changes.", "Tienes cambios sin guardar."], "Cancelar": ["Cancel", "Cancelar"], "Excluir": ["Delete", "Eliminar"], "Aplicar": ["Apply", "Aplicar"], "Calcular": ["Calculate", "Calcular"], "Simular": ["Simulate", "Simular"], "Status do pedido": ["Order status", "Estado del pedido"], "Acompanhar pedido": ["Track order", "Seguir pedido"], "Pra sua segurança, digite os 4 últimos números do telefone usado no pedido:": ["For your security, enter the last 4 digits of the phone number used for the order:", "Por tu seguridad, escribe los últimos 4 dígitos del teléfono usado en el pedido:"], "Ver status": ["View status", "Ver estado"], "Subtotal": ["Subtotal", "Subtotal"], "Frete": ["Shipping", "Envío"], "Frete grátis": ["Free shipping", "Envío gratis"], "Desconto": ["Discount", "Descuento"], "Total": ["Total", "Total"], "Continuar comprando": ["Keep shopping", "Seguir comprando"], "Finalizar compra": ["Checkout", "Finalizar compra"], "Continuar para pagamento": ["Continue to payment", "Continuar al pago"], "Como você quer receber?": ["How would you like to receive it?", "¿Cómo quieres recibirlo?"], "🚚 Entrega": ["🚚 Delivery", "🚚 Entrega"], "🏠 Retirada": ["🏠 Pickup", "🏠 Retiro"], "Entrega": ["Delivery", "Entrega"], "Forma de pagamento": ["Payment method", "Forma de pago"], "💳 Cartão": ["💳 Card", "💳 Tarjeta"], "Pix": ["Pix", "Pix"], "pix": ["pix", "pix"], "Boleto": ["Bank slip", "Boleto"], "👆 Escolha uma forma de pagamento para continuar.": ["👆 Choose a payment method to continue.", "👆 Elige una forma de pago para continuar."], "Escolha a forma de pagamento: Pix ou cartão.": ["Choose a payment method: Pix or card.", "Elige la forma de pago: Pix o tarjeta."], "Cartão com mensagem": ["Card with a message", "Tarjeta con mensaje"], "🎁 Adicionar cartão com mensagem": ["🎁 Add a card with a message", "🎁 Añadir tarjeta con mensaje"], "Grandes sonhos também são feitos à mão! 💜": ["Big dreams are made by hand too! 💜", "¡Los grandes sueños también se hacen a mano! 💜"], "+ Adicionar embalagem": ["+ Add packaging", "+ Añadir embalaje"], "Copiar código Pix (copia e cola)": ["Copy Pix code (copy and paste)", "Copiar código Pix (copiar y pegar)"], "Gerar QR Code Pix do total": ["Generate Pix QR code for the total", "Generar código QR Pix del total"], "Abra o app do seu banco → Pix → “Pagar com QR Code” ou “Copia e cola”. Depois envie o comprovante pelo WhatsApp.": ["Open your bank app → Pix → “Pay with QR Code” or “Copy and paste”. Then send the receipt via WhatsApp.", "Abre la app de tu banco → Pix → “Pagar con QR” o “Copiar y pegar”. Luego envía el comprobante por WhatsApp."], "Chave: +55 21 96733-9946": ["Key: +55 21 96733-9946", "Clave: +55 21 96733-9946"], "Conta Nubank · Lesateliê": ["Nubank account · Lesateliê", "Cuenta Nubank · Lesateliê"], "Você será levado ao Mercado Pago para pagar com cartão de crédito ou débito, com segurança. O pedido é confirmado automaticamente após a aprovação.": ["You will be taken to Mercado Pago to pay by credit or debit card, securely. The order is confirmed automatically after approval.", "Serás llevado a Mercado Pago para pagar con tarjeta de crédito o débito, de forma segura. El pedido se confirma automáticamente tras la aprobación."], "Código Pix copiado!": ["Pix code copied!", "¡Código Pix copiado!"], "Estou ciente da estimativa de espera e aceito que meu pedido entre na fila de produção.": ["I am aware of the estimated wait and accept that my order will join the production queue.", "Estoy al tanto de la estimación de espera y acepto que mi pedido entre en la cola de producción."], "Produção com capacidade máxima": ["Production at full capacity", "Producción a máxima capacidad"], "Preencha seu endereço (com CEP) em \"Minha conta\" para calcularmos o frete, ou use o campo abaixo para simular.": ["Fill in your address (with ZIP code) in \"My account\" so we can calculate shipping, or use the field below to simulate.", "Completa tu dirección (con código postal) en \"Mi cuenta\" para calcular el envío, o usa el campo de abajo para simular."], "Frete grátis aplicado! Sua compra atingiu o valor mínimo para entrega sem custo.": ["Free shipping applied! Your purchase reached the minimum for free delivery.", "¡Envío gratis aplicado! Tu compra alcanzó el valor mínimo para entrega sin costo."], "🔒 Seus dados vão direto para o Mercado Pago e não ficam salvos no site.": ["🔒 Your data goes straight to Mercado Pago and is not stored on the site.", "🔒 Tus datos van directo a Mercado Pago y no se guardan en el sitio."], "💳 Pode pagar com qualquer cartão. Depois do pedido, enviamos pelo WhatsApp um link de pagamento seguro da Nubank, e o valor cai direto na conta da Lesateliê.": ["💳 You can pay with any card. After the order, we send a secure Nubank payment link via WhatsApp, and the amount goes straight to Lesateliê's account.", "💳 Puedes pagar con cualquier tarjeta. Tras el pedido, enviamos por WhatsApp un enlace de pago seguro de Nubank y el valor llega directo a la cuenta de Lesateliê."], "Digite um CEP válido (8 dígitos).": ["Enter a valid ZIP code (8 digits).", "Escribe un código postal válido (8 dígitos)."], "Informe um CEP válido (8 dígitos).": ["Enter a valid ZIP code (8 digits).", "Indica un código postal válido (8 dígitos)."], "Não foi possível abrir o pagamento no cartão. Tente de novo em \"Meus pedidos\".": ["We couldn't open the card payment. Try again in \"My orders\".", "No se pudo abrir el pago con tarjeta. Inténtalo de nuevo en \"Mis pedidos\"."], "Pagamento aprovado! Seu pedido será confirmado em instantes.": ["Payment approved! Your order will be confirmed shortly.", "¡Pago aprobado! Tu pedido se confirmará en instantes."], "O cartão não foi aprovado. Seu pedido ficou pendente: fale com a gente pelo WhatsApp ou pague no Pix.": ["The card was not approved. Your order is pending: talk to us on WhatsApp or pay with Pix.", "La tarjeta no fue aprobada. Tu pedido quedó pendiente: habla con nosotros por WhatsApp o paga con Pix."], "No momento, o Lesateliê não realiza entregas para este município. Verifique a opção de retirada no local.": ["At the moment, Lesateliê does not deliver to this city. Check the in-store pickup option.", "Por el momento, Lesateliê no realiza entregas a este municipio. Consulta la opción de retiro en el local."], "No momento, o Lesateliê não realiza entregas para este endereço. Verifique a opção de retirada no local.": ["At the moment, Lesateliê does not deliver to this address. Check the in-store pickup option.", "Por el momento, Lesateliê no realiza entregas a esta dirección. Consulta la opción de retiro en el local."], "Seu pedido poderá ser confirmado e colocado na fila de espera para produção.": ["Your order can be confirmed and placed in the production waiting queue.", "Tu pedido podrá confirmarse y colocarse en la cola de espera de producción."], "Deseja continuar com a compra sabendo que seu pedido não entrará imediatamente em produção?": ["Do you want to continue, knowing your order will not enter production immediately?", "¿Deseas continuar con la compra sabiendo que tu pedido no entrará de inmediato en producción?"], "Entrega por Uber ou 99:": ["Delivery by Uber or 99:", "Entrega por Uber o 99:"], "as entregas feitas por Uber e por 99 costumam sair mais em conta.": ["deliveries made by Uber and 99 are usually cheaper.", "las entregas hechas por Uber y 99 suelen salir más económicas."], "Testar cálculo de frete": ["Test shipping calculation", "Probar cálculo de envío"], "Conta criada com sucesso!": ["Account created successfully!", "¡Cuenta creada con éxito!"], "Login realizado!": ["Signed in!", "¡Sesión iniciada!"], "Login com Google realizado!": ["Signed in with Google!", "¡Sesión iniciada con Google!"], "Cadastro concluído!": ["Sign-up complete!", "¡Registro completado!"], "Dados salvos!": ["Details saved!", "¡Datos guardados!"], "Endereço encontrado — confira e complete o número.": ["Address found — check it and add the number.", "Dirección encontrada — revísala y completa el número."], "Obrigado pelo seu feedback!": ["Thank you for your feedback!", "¡Gracias por tu opinión!"], "Acompanhe cada etapa, da confirmação até a entrega.": ["Follow each step, from confirmation to delivery.", "Sigue cada etapa, desde la confirmación hasta la entrega."], "Filtrar pedidos": ["Filter orders", "Filtrar pedidos"], "Em andamento": ["In progress", "En curso"], "Em espera": ["Waiting", "En espera"], "Finalizados": ["Completed", "Finalizados"], "Cancelados": ["Canceled", "Cancelados"], "Pedidos sendo preparados ou a caminho de você.": ["Orders being prepared or on their way to you.", "Pedidos en preparación o en camino hacia ti."], "Nossa produção está cheia: estes pedidos aguardam uma vaga na fila.": ["Our production is full: these orders are waiting for a spot in the queue.", "Nuestra producción está llena: estos pedidos esperan un lugar en la cola."], "Pedidos já entregues. Que tal contar como foi?": ["Orders already delivered. Why not tell us how it went?", "Pedidos ya entregados. ¿Qué tal contarnos cómo fue?"], "Pedidos que foram cancelados.": ["Orders that were canceled.", "Pedidos que fueron cancelados."], "Você não tem pedidos em andamento.": ["You have no orders in progress.", "No tienes pedidos en curso."], "Quando você fizer um pedido, ele aparece aqui para você acompanhar cada etapa.": ["When you place an order, it appears here so you can follow each step.", "Cuando hagas un pedido, aparecerá aquí para que sigas cada etapa."], "Nenhum pedido na fila.": ["No orders in the queue.", "Ningún pedido en la cola."], "Quando a produção estiver no limite, os novos pedidos aguardam aqui até abrir uma vaga.": ["When production is at its limit, new orders wait here until a spot opens.", "Cuando la producción esté al límite, los nuevos pedidos esperan aquí hasta que haya un lugar."], "Nenhum pedido finalizado ainda.": ["No completed orders yet.", "Ningún pedido finalizado todavía."], "Seus pedidos entregues ficam guardados aqui, junto com a sua avaliação.": ["Your delivered orders are kept here, along with your review.", "Tus pedidos entregados quedan guardados aquí, junto con tu valoración."], "Nenhum pedido cancelado.": ["No canceled orders.", "Ningún pedido cancelado."], "Tudo certo por aqui!": ["All good here!", "¡Todo en orden por aquí!"], "Entre na sua conta": ["Sign in to your account", "Entra en tu cuenta"], "Faça login para ver e acompanhar seus pedidos.": ["Log in to view and track your orders.", "Inicia sesión para ver y seguir tus pedidos."], "Não foi possível carregar": ["Couldn't load", "No se pudo cargar"], "Verifique sua conexão e tente abrir novamente.": ["Check your connection and try opening again.", "Verifica tu conexión e inténtalo de nuevo."], "Pedido": ["Order", "Pedido"], "Pedido feito": ["Order placed", "Pedido realizado"], "Em produção": ["In production", "En producción"], "Pronto": ["Ready", "Listo"], "A caminho": ["On the way", "En camino"], "Retirada": ["Pickup", "Retiro"], "Entregue": ["Delivered", "Entregado"], "Etapas do pedido": ["Order steps", "Etapas del pedido"], "Pedido realizado": ["Order placed", "Pedido realizado"], "Produção concluída": ["Production complete", "Producción completada"], "Saiu para entrega": ["Out for delivery", "Salió para entrega"], "Cancelado": ["Canceled", "Cancelado"], "Pedido realizado — aguardando confirmação do pagamento": ["Order placed — awaiting payment confirmation", "Pedido realizado — esperando confirmación del pago"], "Em espera (fila de produção)": ["Waiting (production queue)", "En espera (cola de producción)"], "Pagamento pendente": ["Payment pending", "Pago pendiente"], "Pagamento aprovado": ["Payment approved", "Pago aprobado"], "Pagamento recusado": ["Payment declined", "Pago rechazado"], "Pagamento aprovado!": ["Payment approved!", "¡Pago aprobado!"], "Seu pedido entra em produção em breve.": ["Your order goes into production soon.", "Tu pedido entra en producción pronto."], "Aguardando o pagamento": ["Waiting for payment", "Esperando el pago"], "Assim que for confirmado, seu pedido entra em produção.": ["As soon as it's confirmed, your order goes into production.", "En cuanto se confirme, tu pedido entra en producción."], "Seu pedido está na fila": ["Your order is in the queue", "Tu pedido está en la cola"], "Nossa produção está no limite. Começamos assim que abrir uma vaga.": ["Our production is at its limit. We start as soon as a spot opens.", "Nuestra producción está al límite. Empezamos en cuanto haya un lugar."], "Estamos preparando seu pedido": ["We're preparing your order", "Estamos preparando tu pedido"], "Cada peça é feita com cuidado. Avisamos quando estiver pronto.": ["Every piece is made with care. We'll let you know when it's ready.", "Cada pieza se hace con cuidado. Te avisamos cuando esté lista."], "Pedido pronto!": ["Order ready!", "¡Pedido listo!"], "Já pode combinar a retirada com a gente.": ["You can now arrange pickup with us.", "Ya puedes coordinar el retiro con nosotros."], "Estamos organizando a entrega.": ["We're arranging the delivery.", "Estamos organizando la entrega."], "Seu pedido está a caminho": ["Your order is on its way", "Tu pedido está en camino"], "Fique de olho: ele chega em breve.": ["Keep an eye out: it arrives soon.", "Atento: llega pronto."], "Pedido entregue": ["Order delivered", "Pedido entregado"], "Esperamos que você ame! Sua opinião nos ajuda muito.": ["We hope you love it! Your feedback helps us a lot.", "¡Esperamos que te encante! Tu opinión nos ayuda mucho."], "Pedido cancelado": ["Order canceled", "Pedido cancelado"], "Este pedido não será produzido.": ["This order will not be produced.", "Este pedido no se producirá."], "Posição na fila": ["Queue position", "Posición en la cola"], "Entrou na fila em": ["Joined the queue on", "Entró en la cola el"], "Retirada no ateliê": ["Pickup at the studio", "Retiro en el taller"], "Entrega · frete": ["Delivery · shipping", "Entrega · envío"], "Sua avaliação": ["Your review", "Tu valoración"], "Como foi sua experiência?": ["How was your experience?", "¿Cómo fue tu experiencia?"], "Conte o que achou (opcional)": ["Tell us what you thought (optional)", "Cuéntanos qué te pareció (opcional)"], "Enviar avaliação": ["Submit review", "Enviar valoración"], "Pagar com cartão": ["Pay by card", "Pagar con tarjeta"], "Copiar status": ["Copy status", "Copiar estado"], "Cancelar pedido": ["Cancel order", "Cancelar pedido"], "Status copiado! Já pode colar e enviar.": ["Status copied! You can paste and send it.", "¡Estado copiado! Ya puedes pegarlo y enviarlo."], "Cancelar este pedido? Essa ação não pode ser desfeita.": ["Cancel this order? This action cannot be undone.", "¿Cancelar este pedido? Esta acción no se puede deshacer."], "Bem-vindo(a) ao Lesateliê!": ["Welcome to Lesateliê!", "¡Bienvenido(a) a Lesateliê!"], "Este é um passeio rápido para você conhecer o site. Toque em “Próximo” para avançar ou em “Pular” se preferir explorar sozinho(a).": ["This is a quick tour to get to know the site. Tap “Next” to continue or “Skip” if you prefer to explore on your own.", "Este es un recorrido rápido para conocer el sitio. Toca “Siguiente” para avanzar o “Omitir” si prefieres explorar por tu cuenta."], "Estes botões levam às páginas do site: Início (a vitrine), Sobre nós (a nossa história), Produtos (o catálogo completo) e Contatos (como falar com a gente).": ["These buttons lead to the site's pages: Home (the showcase), About us (our story), Products (the full catalog) and Contact (how to reach us).", "Estos botones llevan a las páginas del sitio: Inicio (la vitrina), Sobre nosotros (nuestra historia), Productos (el catálogo completo) y Contacto (cómo hablar con nosotros)."], "Procurando algo?": ["Looking for something?", "¿Buscas algo?"], "Na página inicial ficam algumas peças em destaque, para uma primeira olhada. Toque em uma delas para ver as fotos, o preço e as opções.": ["The home page shows some featured pieces for a first look. Tap one to see the photos, price and options.", "En la página de inicio hay algunas piezas destacadas para un primer vistazo. Toca una para ver las fotos, el precio y las opciones."], "Quer uma peça diferente, feita do seu jeito? Toque neste botão para pedir pela aba Contatos. Você pode enviar fotos de referência para a gente calcular o valor.": ["Want a different piece, made your way? Tap this button to order through the Contact tab. You can send reference photos so we can calculate the price.", "¿Quieres una pieza diferente, hecha a tu manera? Toca este botón para pedir desde la pestaña Contacto. Puedes enviar fotos de referencia para calcular el valor."], "O botão “Produtos” abre o catálogo com todas as peças da loja. Vamos entrar nele agora.": ["The “Products” button opens the catalog with all the shop's pieces. Let's go in now.", "El botón “Productos” abre el catálogo con todas las piezas de la tienda. Entremos ahora."], "Quer ver só um tipo de peça? Toque em uma destas opções e o catálogo mostra apenas aquela categoria.": ["Want to see only one type of piece? Tap one of these options and the catalog shows just that category.", "¿Quieres ver solo un tipo de pieza? Toca una de estas opciones y el catálogo muestra solo esa categoría."], "Toque em uma peça para abrir os detalhes. Lá você escolhe as opções e toca em “Adicionar ao carrinho”. Pode adicionar quantas peças quiser.": ["Tap a piece to open its details. There you choose the options and tap “Add to cart”. You can add as many pieces as you like.", "Toca una pieza para abrir los detalles. Allí eliges las opciones y tocas “Añadir al carrito”. Puedes añadir las piezas que quieras."], "Com o carrinho vazio, essas opções só aparecem depois de adicionar uma peça.": ["With an empty cart, these options only appear after you add a piece.", "Con el carrito vacío, estas opciones solo aparecen después de añadir una pieza."], "Neste menu ficam a sua conta, os pedidos, os favoritos, a troca de tema com várias combinações de cores e a opção de instalar o app no celular.": ["This menu holds your account, orders, favorites, theme switching with several color combinations, language, audio reading and the option to install the app on your phone.", "En este menú están tu cuenta, los pedidos, los favoritos, el cambio de tema con varias combinaciones de colores, el idioma, la lectura en audio y la opción de instalar la app en el móvil."], "Para rever este passeio, toque em “Como usar o site” aqui.": ["To see this tour again, tap “How to use the site” here.", "Para ver de nuevo este recorrido, toca “Cómo usar el sitio” aquí."], "Tudo pronto!": ["All set!", "¡Todo listo!"], "Agora você já sabe onde fica cada coisa. Boas compras e aproveite o Lesateliê! Se ficar com dúvida, é só chamar pela aba Contatos.": ["Now you know where everything is. Happy shopping and enjoy Lesateliê! If you have any questions, just reach out through the Contact tab.", "Ya sabes dónde está cada cosa. ¡Buenas compras y disfruta Lesateliê! Si tienes dudas, escríbenos por la pestaña Contacto."], "Como usar o site": ["How to use the site", "Cómo usar el sitio"], "Próximo": ["Next", "Siguiente"], "Pular": ["Skip", "Omitir"], "Concluir": ["Finish", "Terminar"], "Anterior": ["Previous", "Anterior"]};
+var RULES = [["^Nenhum produto encontrado para \"(.*)\"\\.?$", "No products found for \"$1\".", "No se encontraron productos para \"$1\"."], ["^(\\d+) opções disponíveis$", "$1 options available", "$1 opciones disponibles"], ["^Retirada no ateliê: (.*)$", "Pickup at the studio: $1", "Retiro en el taller: $1"], ["^Entrega · frete (.*)$", "Delivery · shipping $1", "Entrega · envío $1"], ["^Frete calculado por distância \\(~(.*) km da loja\\)\\.$", "Shipping calculated by distance (~$1 km from the shop).", "Envío calculado por distancia (~$1 km de la tienda)."], ["^🎉 Como é sua primeira compra, você já ganhou (.*)% de desconto automático!$", "🎉 Since this is your first purchase, you already got $1% off automatically!", "🎉 Como es tu primera compra, ¡ya tienes $1% de descuento automático!"], ["^(.+) registrado! Confirme o envio no WhatsApp para garantir sua compra\\.$", "$1 placed! Confirm it on WhatsApp to secure your purchase.", "¡$1 registrado! Confirma el envío por WhatsApp para asegurar tu compra."], ["^Cupom \"(.*)\" aplicado: (.*)% de desconto\\.$", "Coupon \"$1\" applied: $2% off.", "Cupón \"$1\" aplicado: $2% de descuento."], ["^(\\d) de 5 estrelas$", "$1 of 5 stars", "$1 de 5 estrellas"], ["^(\\d) estrelas?$", "$1 star(s)", "$1 estrella(s)"], ["^Olá, (.+)!$", "Hello, $1!", "¡Hola, $1!"], ["^A produção está com sua capacidade máxima no momento \\((.*)\\)\\.?$", "Production is at full capacity right now ($1).", "La producción está a su capacidad máxima en este momento ($1)."], ["^Posição estimada na fila: (.*)$", "Estimated queue position: $1", "Posición estimada en la cola: $1"]].map(function(r){ return [new RegExp(r[0]), r[1], r[2]]; });
+(function(add){ for(var k in add){ if(!Object.prototype.hasOwnProperty.call(DICT,k)) DICT[k] = add[k]; } })({
+"Seu carrinho está vazio.":["Your cart is empty.","Tu carrito está vacío."],
+"Que tal dar uma olhada nos nossos produtos?":["How about taking a look at our products?","¿Qué tal echar un vistazo a nuestros productos?"],
+"Ver produto":["View product","Ver producto"],
+"Favoritar":["Add to favorites","Añadir a favoritos"],
+"Adicionar":["Add","Añadir"],
+"Foto anterior":["Previous photo","Foto anterior"],
+"Próxima foto":["Next photo","Foto siguiente"],
+"Ampliar imagem":["Enlarge image","Ampliar imagen"],
+"Grátis":["Free","Gratis"],
+"Remover":["Remove","Quitar"],
+"Calcular frete: digite seu CEP":["Calculate shipping: enter your ZIP code","Calcular envío: escribe tu código postal"],
+"Escreva a mensagem que vai no cartão...":["Write the message for the card...","Escribe el mensaje de la tarjeta..."],
+"Cupom de desconto":["Discount coupon","Cupón de descuento"],
+"Número do cartão":["Card number","Número de tarjeta"],
+"Nome como está no cartão":["Name as shown on the card","Nombre como figura en la tarjeta"],
+"MM/AA":["MM/YY","MM/AA"],
+"CPF do titular":["Cardholder's CPF (tax ID)","CPF del titular"],
+"Parcelas":["Installments","Cuotas"],
+"Dica:":["Tip:","Consejo:"],
+"você pode mudar o visual do site (claro, escuro e várias cores).":["you can change the look of the site (light, dark and several colors).","puedes cambiar el aspecto del sitio (claro, oscuro y varios colores)."]
+});
+RULES.push(["^Produto (R\\$ [\\d.,]+) \\+ embalagem (R\\$ [\\d.,]+)$","Product $1 + packaging $2","Producto $1 + embalaje $2"]);
+RULES.forEach(function(r){ r[0] = new RegExp(r[0]); }); /* compila uma vez só */
+var LANGS = {pt:{html:'pt-BR', tts:'pt-BR'}, en:{html:'en', tts:'en-US'}, es:{html:'es', tts:'es-ES'}};
+var lang = 'pt';
+try{ var sv = localStorage.getItem('lesatelie_lang'); if(sv && LANGS[sv]) lang = sv; }catch(e){}
+var idx = lang==='en' ? 0 : 1;
+var ATTRS = ['placeholder','title','aria-label','alt'];
+var tStore = new WeakMap(), aStore = new WeakMap();
+
+function norm(x){ return x.replace(/\s+/g,' ').trim(); }
+var trCache = [new Map(), new Map()];
+var HAS_LETTER = /[A-Za-zÀ-ÿ]/;
+var lastPending = false;
+function tr(x){
+  lastPending = false;
+  var k = norm(x); if(!k) return null;
+  var c = trCache[idx], hit = c.get(k);
+  if(hit !== undefined) return hit;
+  var out = null, pending = false;
+  if(Object.prototype.hasOwnProperty.call(DICT, k)){
+    out = DICT[k][idx]; if(out === undefined) out = null;
+  }else if(HAS_LETTER.test(k)){
+    for(var i=0;i<RULES.length;i++){
+      var m = RULES[i][0].exec(k);
+      if(m){ out = RULES[i][1+idx].replace(/\$(\d)/g, function(_,n){ return m[n]==null ? '' : m[n]; }); break; }
+    }
+    if(out===null){ var d = dynTr(k); out = d.t; pending = d.p; }
+  }
+  if(!pending){ if(c.size > 4000) c.clear(); c.set(k, out); }
+  lastPending = pending;
+  return out;
+}
+
+/* ===== Tradução automática do conteúdo dos produtos (nome, descrição, opções) =====
+   Só textos que pertencem aos produtos/carrinho/embalagens são enviados ao serviço gratuito
+   MyMemory; o resultado fica guardado no aparelho (localStorage) e não é pedido de novo. */
+var dynCache = [{}, {}], dynSet = new Set(), dynVer = -1, dynSaveT = [0,0];
+var dynQ = [], dynQueued = new Set(), dynInflight = 0, dynBlockedUntil = 0, dynRefreshT = 0;
+var waitText = new Set(), waitAttr = new Set();
+try{
+  dynCache[0] = JSON.parse(localStorage.getItem('lesatelie_dyn_en')||'{}') || {};
+  dynCache[1] = JSON.parse(localStorage.getItem('lesatelie_dyn_es')||'{}') || {};
+}catch(e){ dynCache = [{}, {}]; }
+function syncDyn(){
+  var v = window.__lesVer || 0; if(v===dynVer) return;
+  dynVer = v; dynSet = new Set(); trCache[0].clear(); trCache[1].clear();
+  function add(s){ if(typeof s!=='string') return; s = norm(s); if(s.length>1 && HAS_LETTER.test(s)) dynSet.add(s); }
+  (window.__lesProducts||[]).forEach(function(p){
+    if(!p) return; add(p.name); add(p.desc);
+    ['sizes','models','lines'].forEach(function(f){ (p[f]||[]).forEach(add); });
+  });
+  (window.__lesCart||[]).forEach(function(it){ if(!it) return; add(it.name); add(it.size); add(it.model); add(it.line); add(it.packaging); });
+  try{ (window.__lesPacks ? window.__lesPacks() : []).forEach(function(k){ add(k && k.name); }); }catch(e){}
+}
+function dynGet(k){
+  var v = dynCache[idx][k];
+  if(v!==undefined) return {t:v, p:false};
+  if(Date.now()<dynBlockedUntil || !window.fetch) return {t:null, p:false};
+  var key = idx+'|'+k;
+  if(!dynQueued.has(key)){ dynQueued.add(key); dynQ.push([idx,k]); runDyn(); }
+  return {t:null, p:true};
+}
+function dynTr(k){
+  syncDyn();
+  if(dynSet.has(k)) return dynGet(k);
+  if(k.indexOf(' · ')>0){            /* opções do carrinho: "P · Caixa (+R$ 5,00)" */
+    var pend = false, any = false;
+    var outp = k.split(' · ').map(function(part){
+      var r = tr(part);
+      if(r==null){ if(lastPending) pend = true; return part; }
+      any = true; return r;
+    });
+    return {t: any ? outp.join(' · ') : null, p: pend};
+  }
+  var m = k.match(/^(.+?) \(\+(R\$ [\d.,]+)\)$/);
+  if(m){
+    var r2 = tr(m[1]), pd = lastPending;
+    return {t: r2==null ? null : r2+' (+'+m[2]+')', p: pd};
+  }
+  return {t:null, p:false};
+}
+function splitLong(text){
+  if(text.length<=450) return [text];
+  var parts = text.match(/[^.!?]+[.!?]*\s*/g) || [text], out = [], cu = '';
+  parts.forEach(function(p){
+    if((cu+p).length>450){
+      if(cu.trim()) out.push(cu.trim());
+      while(p.length>450){ out.push(p.slice(0,450)); p = p.slice(450); }
+      cu = p;
+    }else cu += p;
+  });
+  if(cu.trim()) out.push(cu.trim());
+  return out;
+}
+function decodeEnt(t){ var ta = document.createElement('textarea'); ta.innerHTML = t; return ta.value; }
+function fetchChunk(q, i){
+  var url = 'https://api.mymemory.translated.net/get?q='+encodeURIComponent(q)+'&langpair=pt|'+(i===0?'en':'es');
+  return fetch(url).then(function(r){ if(!r.ok) throw new Error('http'); return r.json(); }).then(function(j){
+    var t = j && j.responseData && j.responseData.translatedText;
+    if(String(j && j.responseStatus)!=='200' || !t || /MYMEMORY WARNING|QUERY LENGTH|INVALID|PLEASE SELECT/i.test(t)) throw new Error('quota');
+    return t;
+  });
+}
+function translateRemote(k, i){
+  var res = [];
+  return splitLong(k).reduce(function(pr, c, n){
+    return pr.then(function(){ return fetchChunk(c, i).then(function(t){ res[n] = t; }); });
+  }, Promise.resolve()).then(function(){ return res.join(' '); });
+}
+function saveDyn(i){
+  clearTimeout(dynSaveT[i]);
+  dynSaveT[i] = setTimeout(function(){
+    try{
+      var o = dynCache[i], ks = Object.keys(o);
+      if(ks.length>1500) ks.slice(0,500).forEach(function(k){ delete o[k]; });
+      localStorage.setItem(i===0?'lesatelie_dyn_en':'lesatelie_dyn_es', JSON.stringify(o));
+    }catch(e){}
+  }, 400);
+}
+function refreshSoon(){
+  clearTimeout(dynRefreshT);
+  dynRefreshT = setTimeout(function(){
+    var tn = Array.from(waitText), an = Array.from(waitAttr);
+    waitText.clear(); waitAttr.clear();
+    tn.forEach(function(n){ if(n.isConnected) work.push([n,false,null]); });
+    an.forEach(function(e){ if(e.isConnected) work.push([e,true,null]); });
+    schedule();
+  }, 80);
+}
+function runDyn(){
+  if(Date.now()<dynBlockedUntil) return;
+  while(dynInflight<3 && dynQ.length){
+    (function(it){
+      dynInflight++;
+      translateRemote(it[1], it[0]).then(function(t){
+        t = norm(decodeEnt(t));
+        if(t){ dynCache[it[0]][it[1]] = t; saveDyn(it[0]); }
+      }).catch(function(){
+        /* limite do serviço ou sem internet: para de tentar por 10 min e mantém o português */
+        dynBlockedUntil = Date.now() + 600000;
+        dynQ.forEach(function(q){ dynQueued.delete(q[0]+'|'+q[1]); }); dynQ = [];
+      }).then(function(){
+        dynQueued.delete(it[0]+'|'+it[1]); dynInflight--;
+        refreshSoon(); runDyn();
+      });
+    })(dynQ.shift());
+  }
+}
+function skipEl(el){
+  return !el || !el.closest || !!el.closest('script,style,textarea,noscript,#view-admin,[data-no-i18n]');
+}
+function applyText(n, safe){
+  var p = n.parentNode; if(!p || p.nodeType!==1) return;
+  var rec = tStore.get(n);
+  var base = (rec && n.nodeValue===rec.s) ? rec.o : n.nodeValue;
+  lastPending = false;
+  var t = (lang==='pt' || (!safe && skipEl(p))) ? null : tr(base);
+  if(lastPending) waitText.add(n);
+  if(t==null){
+    if(rec && n.nodeValue===rec.s) n.nodeValue = base;
+    if(rec) tStore.delete(n);
+    return;
+  }
+  var out = base.match(/^\s*/)[0] + t + base.match(/\s*$/)[0];
+  if(n.nodeValue!==out) n.nodeValue = out;
+  tStore.set(n,{o:base, s:out});
+}
+function applyAttrs(el, safe){
+  if(el.nodeType!==1) return;
+  var rec = aStore.get(el);
+  ATTRS.forEach(function(a){
+    if(!el.hasAttribute(a)) return;
+    var cur = el.getAttribute(a), r = rec && rec[a];
+    var base = (r && cur===r.s) ? r.o : cur;
+    lastPending = false;
+    var t = (lang==='pt' || (!safe && skipEl(el))) ? null : tr(base);
+    if(lastPending) waitAttr.add(el);
+    if(t==null){
+      if(r && cur===r.s) el.setAttribute(a, base);
+      if(r){ delete rec[a]; }
+      return;
+    }
+    if(cur!==t) el.setAttribute(a, t);
+    if(!rec){ rec = {}; aStore.set(el, rec); }
+    rec[a] = {o:base, s:t};
+  });
+}
+/* Tradução em fatias: nunca segura a tela por mais de ~8 ms seguidos */
+var SKIP_TAGS = {SCRIPT:1, STYLE:1, TEXTAREA:1, NOSCRIPT:1};
+function skipSubtree(el){
+  return !!SKIP_TAGS[el.tagName] || el.id==='view-admin' || el.hasAttribute('data-no-i18n');
+}
+var work = [], cur = null, scheduled = false;
+function makeWalker(root, skip){
+  return document.createTreeWalker(root, NodeFilter.SHOW_ELEMENT|NodeFilter.SHOW_TEXT, {acceptNode:function(n){
+    if(n.nodeType===1 && (skipSubtree(n) || (skip && skip.has(n)))) return NodeFilter.FILTER_REJECT;
+    return NodeFilter.FILTER_ACCEPT;
+  }});
+}
+function startWalk(item){
+  var r = item[0];
+  if(!r.isConnected) return;
+  if(r.nodeType===3){ applyText(r); return; }
+  if(r.nodeType!==1 || skipEl(r)) return;
+  applyAttrs(r, true);
+  if(item[1]) return;
+  cur = makeWalker(r, item[2]);
+}
+function enqueue(muts){
+  if(lang==='pt') return;
+  muts.forEach(function(m){
+    if(m.type==='childList'){
+      m.addedNodes.forEach(function(n){ if(n.nodeType===1 || n.nodeType===3) work.push([n,false,null]); });
+    }else if(m.type==='characterData'){ work.push([m.target,false,null]); }
+    else if(m.type==='attributes'){ work.push([m.target,true,null]); }
+  });
+}
+function schedule(){
+  if(scheduled) return; scheduled = true;
+  var f = function(){ if(scheduled) pump(); };
+  if(window.requestAnimationFrame) requestAnimationFrame(f);
+  setTimeout(f, 120);
+}
+function pump(){
+  scheduled = false;
+  enqueue(obs.takeRecords());
+  var t0 = performance.now(), n;
+  while(performance.now()-t0 < 8){
+    if(!cur){
+      var it = work.shift(); if(!it) break;
+      startWalk(it); continue;
+    }
+    n = cur.nextNode();
+    if(!n){ cur = null; continue; }
+    if(n.nodeType===3) applyText(n, true); else applyAttrs(n, true);
+  }
+  obs.takeRecords(); /* descarta as mudanças feitas por nós mesmos */
+  if(cur || work.length) schedule();
+}
+function translateAll(){
+  work = []; cur = null; trCache[0].clear(); trCache[1].clear(); dynBlockedUntil = 0;
+  var skip = new Set(), first = [];
+  var sels = ['main > [id^="view-"]:not(.hide)', 'header.site', 'nav.main', '.side-menu', '#settingsPanel', '#ttsBar'];
+  sels.forEach(function(sel){
+    var el = document.querySelector(sel);
+    if(el && !first.some(function(f){ return f.contains(el); })){ first.push(el); skip.add(el); }
+  });
+  first.forEach(function(el){ work.push([el,false,null]); });
+  work.push([document.body,false,skip]);
+  pump();
+}
+
+var obs = new MutationObserver(function(muts){
+  if(lang==='pt') return;
+  enqueue(muts); schedule();
+});
+function startObs(){
+  obs.observe(document.body, {childList:true, subtree:true, characterData:true, attributes:true, attributeFilter:ATTRS});
+}
+
+function syncButtons(){
+  document.querySelectorAll('#langSeg [data-lang]').forEach(function(b){
+    b.setAttribute('aria-pressed', b.dataset.lang===lang ? 'true' : 'false');
+  });
+  document.documentElement.setAttribute('lang', LANGS[lang].html);
+}
+function setLang(l){
+  if(!LANGS[l]) return;
+  lang = l; idx = l==='en' ? 0 : 1;
+  try{ localStorage.setItem('lesatelie_lang', l); }catch(e){}
+  translateAll();
+  syncButtons();
+  if(tts.active) ttsStop(true);
+  if(tts.active) setStatus('ready');
+}
+
+/* ================= Leitor de áudio ================= */
+var synth = window.speechSynthesis, canTTS = !!synth && 'SpeechSynthesisUtterance' in window;
+var tts = {active:false, playing:false, paused:false, rate:1, queue:[], i:0, sid:0, hi:null, voices:[]};
+var RATES = [1, 1.25, 0.8];
+function $(id){ return document.getElementById(id); }
+function T(ptText){ var t = lang==='pt' ? null : tr(ptText); return t==null ? ptText : t; }
+function setStatus(kind){
+  var el = $('ttsStatus'); if(!el) return;
+  var map = {ready:'Pronto para ler', reading:'Lendo…', paused:'Em pausa', error:'Sem voz disponível neste aparelho'};
+  /* grava o texto em português: o tradutor automático cuida do idioma */
+  el.textContent = map[kind] || map.ready;
+}
+function loadVoices(){ try{ tts.voices = synth.getVoices() || []; }catch(e){} }
+if(canTTS){ loadVoices(); if(synth.addEventListener) synth.addEventListener('voiceschanged', loadVoices); }
+function pickVoice(){
+  var code = LANGS[lang].tts.toLowerCase(), pre = lang;
+  var v = tts.voices.filter(function(x){ return x.lang && x.lang.toLowerCase().replace('_','-')===code; })[0]
+       || tts.voices.filter(function(x){ return x.lang && x.lang.toLowerCase().indexOf(pre)===0; })[0];
+  return v || null;
+}
+function isShown(el){
+  if(!el.getClientRects().length) return false;
+  var cs = getComputedStyle(el);
+  return cs.visibility!=='hidden' && cs.display!=='none';
+}
+function readRoot(){
+  var ovs = [].slice.call(document.querySelectorAll('.overlay:not(.hide), .side-menu.open, .lightbox:not(.hide)')).filter(isShown);
+  if(ovs.length) return ovs[ovs.length-1];
+  return document.querySelector('main > [id^="view-"]:not(.hide)') || document.body;
+}
+function collectBlocks(root){
+  var blocks = [], map = new Map(), disp = new Map();
+  function display(el){
+    var d = disp.get(el);
+    if(d===undefined){ d = getComputedStyle(el).display; disp.set(el, d); }
+    return d;
+  }
+  var w = document.createTreeWalker(root, NodeFilter.SHOW_ELEMENT|NodeFilter.SHOW_TEXT, {acceptNode:function(n){
+    if(n.nodeType===3) return n.nodeValue.trim() ? NodeFilter.FILTER_ACCEPT : NodeFilter.FILTER_REJECT;
+    var tg = n.tagName;
+    if(tg==='SCRIPT'||tg==='STYLE'||tg==='NOSCRIPT'||tg==='TEXTAREA'||(n instanceof SVGElement)) return NodeFilter.FILTER_REJECT;
+    if(n.getAttribute('aria-hidden')==='true' || n.id==='toast' || n.id==='view-admin' || n.classList.contains('hide') || n.classList.contains('tts-bar')) return NodeFilter.FILTER_REJECT;
+    if(!n.getClientRects().length && display(n)!=='contents') return NodeFilter.FILTER_REJECT; /* esconde subárvores invisíveis de uma vez */
+    if(getComputedStyle(n).visibility==='hidden') return NodeFilter.FILTER_REJECT;
+    return NodeFilter.FILTER_ACCEPT;
+  }});
+  var n;
+  while((n = w.nextNode())){
+    if(n.nodeType!==3) continue;
+    var el = n.parentElement;
+    while(el && el!==root && display(el)==='inline') el = el.parentElement;
+    el = el || root;
+    var b = map.get(el);
+    if(!b){ b = {el:el, text:''}; map.set(el,b); blocks.push(b); }
+    b.text += ' ' + n.nodeValue;
+  }
+  return blocks.map(function(b){ b.text = norm(b.text); return b; }).filter(function(b){ return b.text.length>1; });
+}
+function chunk(text){
+  var parts = text.match(/[^.!?…:;]+[.!?…:;]*\s*/g) || [text], out = [];
+  parts.forEach(function(p){
+    p = p.trim(); if(!p) return;
+    while(p.length>220){
+      var cut = p.lastIndexOf(',', 200); if(cut<80) cut = p.lastIndexOf(' ', 200); if(cut<1) cut = 200;
+      out.push(p.slice(0,cut+1).trim()); p = p.slice(cut+1).trim();
+    }
+    if(p) out.push(p);
+  });
+  return out;
+}
+function clearHi(){ if(tts.hi){ tts.hi.classList.remove('tts-now'); tts.hi = null; } }
+function hi(el){
+  clearHi(); if(!el || el===document.body) return;
+  el.classList.add('tts-now'); tts.hi = el;
+  var r = el.getBoundingClientRect();
+  if(r.top<70 || r.bottom>window.innerHeight-90){
+    try{ el.scrollIntoView({block:'center', behavior:'smooth'}); }catch(e){}
+  }
+}
+function uiPlaying(on){
+  var bar = $('ttsBar'); if(!bar) return;
+  bar.classList.toggle('playing', !!on);
+  var b = $('ttsPlay');
+  var label = on ? 'Pausar leitura' : 'Ler esta página';
+  b.setAttribute('aria-label', label); b.setAttribute('title', label);
+}
+var errCount = 0;
+function ttsFail(){
+  tts.sid++; clearTimeout(tts.watch);
+  try{ synth.cancel(); }catch(e){}
+  tts.playing = false; tts.paused = false; tts.queue = []; tts.i = 0;
+  clearHi(); uiPlaying(false); setStatus('error');
+}
+function speakItem(sid){
+  if(sid!==tts.sid) return;
+  if(tts.i>=tts.queue.length){ ttsStop(false); return; }
+  var item = tts.queue[tts.i];
+  var u = new SpeechSynthesisUtterance(item.text);
+  u.lang = LANGS[lang].tts; u.rate = tts.rate; u.volume = 1;
+  var v = pickVoice(); if(v) u.voice = v;
+  u.onstart = function(){ errCount = 0; if(sid===tts.sid) hi(item.el); };
+  u.onend = function(){ if(sid!==tts.sid) return; tts.i++; speakItem(sid); };
+  u.onerror = function(ev){
+    if(sid!==tts.sid) return;
+    var er = ev && ev.error;
+    if(er==='canceled' || er==='interrupted') return;
+    errCount++;
+    if(errCount>=2 || er==='not-allowed' || er==='synthesis-unavailable' || er==='language-unavailable'){ ttsFail(); return; }
+    tts.i++; speakItem(sid);
+  };
+  tts.cur = u;  /* mantém a referência: alguns navegadores descartam a fala se ela for coletada */
+  synth.speak(u);
+  clearTimeout(tts.watch);
+  tts.watch = setTimeout(function(){ if(sid===tts.sid && tts.playing && !synth.speaking && !synth.pending) ttsFail(); }, 4500);
+}
+function startFrom(queue, i){
+  if(!canTTS) return;
+  tts.sid++; errCount = 0;
+  var sid = tts.sid;
+  tts.queue = queue; tts.i = i||0; tts.playing = true; tts.paused = false;
+  uiPlaying(true); setStatus('reading');
+  var busy = false;
+  try{ busy = synth.speaking || synth.pending; synth.cancel(); if(synth.paused) synth.resume(); }catch(e){}
+  /* fala dentro do mesmo toque quando possível (exigência de iOS/Android); só espera se havia algo falando */
+  if(busy) setTimeout(function(){ speakItem(sid); }, 90); else speakItem(sid);
+}
+function pageRoot(){ return document.querySelector('main > [id^="view-"]:not(.hide)') || document.body; }
+function buildQueue(page){
+  var sel = window.getSelection && String(window.getSelection()).trim();
+  if(sel) return chunk(norm(sel)).map(function(t){ return {text:t, el:null}; });
+  var q = [];
+  collectBlocks(page ? pageRoot() : readRoot()).forEach(function(b){ chunk(b.text).forEach(function(t){ q.push({text:t, el:b.el}); }); });
+  return q;
+}
+function ttsPlayPause(){
+  if(!canTTS){ return; }
+  if(tts.playing){ /* pausa: guarda a posição e para */
+    tts.sid++; synth.cancel(); tts.playing = false; tts.paused = true;
+    uiPlaying(false); setStatus('paused'); return;
+  }
+  if(tts.paused && tts.queue.length && tts.i<tts.queue.length){ startFrom(tts.queue, tts.i); return; }
+  var q = buildQueue();
+  if(!q.length){ setStatus('ready'); return; }
+  startFrom(q, 0);
+}
+function ttsStop(silent){
+  clearTimeout(tts.watch); tts.sid++; if(canTTS) synth.cancel();
+  tts.playing = false; tts.paused = false; tts.queue = []; tts.i = 0;
+  clearHi(); uiPlaying(false); setStatus('ready');
+}
+function speakShort(text){
+  if(!canTTS || !text || tts.playing) return;
+  tts.sid++; synth.cancel();
+  var u = new SpeechSynthesisUtterance(norm(text));
+  u.lang = LANGS[lang].tts; u.rate = tts.rate;
+  var v = pickVoice(); if(v) u.voice = v;
+  tts.cur = u; try{ if(synth.paused) synth.resume(); }catch(e){}
+  synth.speak(u);
+}
+function setActive(on){
+  tts.active = on;
+  var bar = $('ttsBar'), btn = $('ttsToggle');
+  if(bar) bar.hidden = !on;
+  if(btn){ btn.setAttribute('aria-pressed', on ? 'true' : 'false'); btn.setAttribute('aria-checked', on ? 'true' : 'false'); }
+  document.body.classList.toggle('tts-on', on);
+  try{ localStorage.setItem('lesatelie_tts', on ? '1' : '0'); }catch(e){}
+  if(!on) ttsStop(true);
+  else setStatus('ready');
+}
+function labelOf(el){
+  return el.getAttribute('aria-label') || el.getAttribute('title') || el.getAttribute('placeholder') || el.textContent || el.getAttribute('alt') || '';
+}
+
+function init(){
+  syncButtons();
+  startObs();
+  if(lang!=='pt') translateAll();
+
+  var seg = $('langSeg');
+  if(seg) seg.addEventListener('click', function(e){
+    var b = e.target.closest('[data-lang]'); if(!b) return;
+    setLang(b.dataset.lang);
+  });
+
+  var sb = $('settingsBtn'), sp = $('settingsPanel');
+  if(sb && sp) sb.addEventListener('click', function(){
+    var o = !sp.classList.contains('open');
+    sp.classList.toggle('open', o); sb.setAttribute('aria-expanded', o ? 'true' : 'false');
+    sp.setAttribute('aria-hidden', o ? 'false' : 'true'); sp.inert = !o;
+  });
+  var tg = $('ttsToggle');
+  if(tg){
+    if(!canTTS){ var row = $('ttsRow'); if(row) row.hidden = true; }
+    tg.addEventListener('click', function(){
+      var on = !tts.active; setActive(on);
+      if(on){
+        /* tudo no mesmo toque: fecha o menu, avisa que ligou e já começa a ler a página */
+        var close = $('sideMenuClose'); if(close) close.click();
+        startFrom([{text:T('Leitor de áudio ativado'), el:null}].concat(buildQueue(true)), 0);
+      }
+    });
+  }
+  if($('ttsPlay')) $('ttsPlay').addEventListener('click', ttsPlayPause);
+  if($('ttsStop')) $('ttsStop').addEventListener('click', function(){ ttsStop(false); });
+  if($('ttsClose')) $('ttsClose').addEventListener('click', function(){ setActive(false); });
+  if($('ttsRate')) $('ttsRate').addEventListener('click', function(){
+    var i = (RATES.indexOf(tts.rate)+1) % RATES.length; tts.rate = RATES[i];
+    this.textContent = (tts.rate===1 ? '1' : String(tts.rate).replace('.',','))+'×';
+    if(tts.playing){ startFrom(tts.queue, Math.max(0, tts.i)); }
+  });
+
+  /* com o leitor ligado: lê o rótulo do botão/campo que recebe o foco */
+  document.addEventListener('focusin', function(e){
+    if(!tts.active || tts.playing) return;
+    var el = e.target; if(!el || !el.closest || el.closest('.tts-bar')) return;
+    if(el.matches('button,a,input,select,[role="button"],[role="tab"],textarea')) speakShort(labelOf(el));
+  });
+  /* lê os avisos (toast) automaticamente */
+  var toastEl = $('toast');
+  if(toastEl) new MutationObserver(function(){
+    if(!tts.active) return;
+    var t = norm(toastEl.textContent||''); if(t) setTimeout(function(){ speakShort(t); }, 80);
+  }).observe(toastEl, {childList:true, characterData:true, subtree:true});
+  document.addEventListener('keydown', function(e){ if(e.key==='Escape' && tts.active && (tts.playing||tts.paused)) ttsStop(false); });
+  /* ao trocar de página/janela, para a leitura */
+  document.querySelectorAll('nav.main button, #logoBtn').forEach(function(b){ b.addEventListener('click', function(){ if(tts.active) ttsStop(false); }); });
+  window.addEventListener('pagehide', function(){ if(canTTS) synth.cancel(); });
+
+  var on = false; try{ on = localStorage.getItem('lesatelie_tts')==='1'; }catch(e){}
+  if(on && canTTS) setActive(true);
+}
+if(document.readyState==='loading') document.addEventListener('DOMContentLoaded', init); else init();
+})();
+</script>
+
+<style id="prodFormCss">
+/* ===== Formulário de produto (admin) ===== */
+#prodFormOverlay .pfm-modal{display:flex !important; flex-direction:column; width:560px; max-width:100%; max-height:92vh !important; padding:0 !important; overflow:hidden !important; border-radius:22px; background:var(--panel);}
+.pfm-head{display:flex; align-items:flex-start; justify-content:space-between; gap:12px; padding:22px 24px 16px; border-bottom:1px solid var(--line);}
+.pfm-head h3{margin:0; font-family:var(--font-display); font-size:21px; font-weight:600; color:var(--ink); letter-spacing:-.01em;}
+.pfm-head p{margin:4px 0 0; font-size:12.5px; color:var(--ink-soft); line-height:1.4;}
+#prodFormOverlay .pfm-head .modal-close{position:static; float:none; margin:0; flex:none; width:32px; height:32px; box-shadow:none; background:transparent; border:1px solid var(--line);}
+.pfm-scroll{flex:1; overflow-y:auto; padding:4px 24px 12px; overscroll-behavior:contain;}
+.pfm-sec{padding:20px 0 6px; border-bottom:1px dashed var(--line);} .pfm-sec:last-child{border-bottom:0;}
+.pfm-sec-h{display:flex; align-items:center; gap:9px; margin:0 0 14px; font:700 11.5px var(--font-body); letter-spacing:.09em; text-transform:uppercase; color:var(--ink-soft);}
+.pfm-sec-h em{font-style:normal; width:20px; height:20px; border-radius:50%; background:var(--rose-pale); color:var(--rose-dark); display:flex; align-items:center; justify-content:center; font-size:11px; letter-spacing:0;}
+.pfm-grid{display:grid; grid-template-columns:1fr 1fr; gap:14px; margin-bottom:14px;}
+.pfm-span{grid-column:1/-1;}
+#prodFormOverlay .form-field{margin:0; min-width:0;}
+#prodFormOverlay .form-field label{display:block; margin:0 0 6px; font-size:12.5px; font-weight:600; color:var(--ink);}
+#prodFormOverlay .form-field label small,.pfm-sub small{font-weight:500; color:var(--ink-soft); font-size:11.5px; margin-left:4px;}
+#prodFormOverlay .form-field input,#prodFormOverlay .form-field select,#prodFormOverlay .form-field textarea{width:100%; box-sizing:border-box; padding:11px 13px; border:1px solid var(--line); border-radius:12px; background:var(--card); color:var(--ink); font:14px var(--font-body); transition:border-color .15s, box-shadow .15s;}
+#prodFormOverlay .form-field textarea{min-height:84px; resize:vertical; line-height:1.5;}
+#prodFormOverlay .form-field input:focus,#prodFormOverlay .form-field select:focus,#prodFormOverlay .form-field textarea:focus{outline:none; border-color:var(--rose); box-shadow:0 0 0 3px color-mix(in srgb, var(--rose) 22%, transparent);}
+.pfm-note{margin:-4px 0 12px; font-size:11.5px; color:var(--ink-soft);}
+
+.pfm-photo-block{margin-bottom:18px;}
+.pfm-sub{display:flex; align-items:center; font-size:12.5px; font-weight:600; color:var(--ink); margin-bottom:8px;}
+.pfm-count{margin-left:auto; font-size:11.5px; font-weight:700; color:var(--rose-dark); background:var(--rose-pale); border-radius:999px; padding:2px 9px;}
+.pfm-cover-row{display:flex; gap:12px; align-items:stretch;}
+.pfm-cover{position:relative; flex:none; width:112px; height:112px; border-radius:16px; overflow:hidden; background:var(--rose-pale); border:1px dashed color-mix(in srgb, var(--rose) 55%, var(--line)); display:flex; align-items:center; justify-content:center; text-align:center;}
+.pfm-cover:empty::before{content:"Sem foto"; font-size:11.5px; color:var(--ink-soft);}
+.pfm-cover > span{padding:8px; font-size:11px !important; line-height:1.3; color:var(--ink-soft) !important;}
+#pfPhotoPreviewWrap img{position:absolute; inset:0; width:100% !important; height:100% !important; object-fit:cover !important; border-radius:0 !important; background:var(--rose-pale);}
+#pfPhotoPreviewWrap .admin-mini{position:absolute; left:50%; bottom:7px; transform:translateX(-50%); margin:0 !important; padding:4px 11px; border-radius:999px; border:0; background:rgba(35,26,23,.72); color:#fff; font:600 11px var(--font-body); backdrop-filter:blur(4px); cursor:pointer;}
+.pfm-drop{position:relative; flex:1; min-width:0; display:flex; align-items:center; gap:12px; padding:12px 14px; border:1.5px dashed var(--line); border-radius:16px; background:var(--card); cursor:pointer; transition:border-color .15s, background .15s;}
+.pfm-drop:hover{border-color:var(--rose); background:color-mix(in srgb, var(--rose-pale) 55%, var(--card));}
+.pfm-drop:focus-within{border-color:var(--rose-dark); box-shadow:0 0 0 3px color-mix(in srgb, var(--rose) 22%, transparent);}
+.pfm-drop-wide{flex:none; width:100%; box-sizing:border-box;}
+.pfm-drop input{position:absolute; width:1px; height:1px; opacity:0; pointer-events:none;}
+.pfm-drop-ic{flex:none; width:40px; height:40px; border-radius:12px; background:var(--rose-pale); color:var(--rose-dark); display:flex; align-items:center; justify-content:center;}
+.pfm-drop-ic svg{width:20px; height:20px;}
+.pfm-drop-t{display:flex; flex-direction:column; gap:2px; min-width:0;}
+.pfm-drop-t b{font-size:13.5px; color:var(--ink);} .pfm-drop-t small{font-size:11.5px; color:var(--ink-soft); line-height:1.35;}
+#prodFormOverlay .gal-prev{display:grid; grid-template-columns:repeat(auto-fill,minmax(72px,1fr)); gap:10px; margin-top:12px;}
+#prodFormOverlay .gal-prev:empty{display:none;}
+#prodFormOverlay .gal-item{width:auto; height:auto; aspect-ratio:1; border-radius:12px;}
+#prodFormOverlay .gal-item img{border-radius:12px; border:1px solid var(--line);}
+#prodFormOverlay .gal-item button{top:-7px; right:-7px; width:24px; height:24px; background:rgba(35,26,23,.85); color:#fff; display:flex; align-items:center; justify-content:center; border:2px solid var(--panel); cursor:pointer;}
+#prodFormOverlay .gal-item button svg{width:11px; height:11px;}
+.pfm-swatches{display:flex; flex-wrap:wrap; gap:7px; margin-top:8px;} .pfm-swatches:empty{display:none;}
+.pfm-swatches span{width:24px; height:24px; border-radius:50%; border:2px solid var(--panel); box-shadow:0 0 0 1px var(--line);}
+.pfm-foot{padding:14px 24px calc(14px + env(safe-area-inset-bottom)); border-top:1px solid var(--line); background:var(--panel); display:flex; flex-direction:column; gap:9px;}
+.pfm-foot .btn{padding:13px 16px; border-radius:14px; font-size:14.5px;}
+.pfm-foot p{margin:0; text-align:center; font-size:11px; color:var(--ink-soft);}
+@media (max-width:520px){
+  #prodFormOverlay.overlay.center{padding:0; align-items:flex-end;}
+  #prodFormOverlay .pfm-modal{max-height:94vh !important; border-radius:22px 22px 0 0;}
+  .pfm-head,.pfm-scroll,.pfm-foot{padding-left:16px; padding-right:16px;}
+  .pfm-cover{width:96px; height:auto; min-height:96px;}
+  .pfm-drop-t small{display:none;} .pfm-drop-wide .pfm-drop-t small{display:block;}
+}
+</style>
+<script id="prodFormJs">
+(function(){
+  var inp = document.getElementById('pfColors'), box = document.getElementById('pfColorsPrev');
+  if(!inp || !box) return;
+  inp.addEventListener('input', function(){
+    box.innerHTML = '';
+    inp.value.split(',').forEach(function(c){
+      c = c.trim(); if(!c) return;
+      var hex = /^#?[0-9a-f]{3,8}$/i.test(c) ? (c[0]==='#' ? c : '#'+c) : null; if(!hex) return;
+      var d = document.createElement('span'); d.style.background = hex; d.title = hex; box.appendChild(d);
+    });
   });
 })();
 </script>
